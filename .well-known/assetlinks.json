@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "com.teetoo9.www.twa",
-        "sha256_cert_fingerprints": ["DC:E7:81:72:29:60:54:74:00:71:1D:FE:4C:17:23:53:AA:EF:BB:C1:C0:DF:75:C6:49:65:05:62:60:BE:79:4D"]
+        "package_name": "com.teetoo9.twa",
+        "sha256_cert_fingerprints": ["BB:2F:D9:5E:A2:01:52:A8:94:12:A7:5A:DD:72:A7:0D:65:92:3A:BB:A9:B7:F4:A4:12:6A:A4:A3:3D:11:59:CB"]
       }
     }]

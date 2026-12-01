@@ -529,7 +529,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="mailto:teetoo@teetoo9.com">&#128231; teetoo@teetoo9.com</a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#16627373627979566273736279792f3875797b">&#128231; <span class="__cf_email__" data-cfemail="42362727362d2d02362727362d2d7b6c212d2f">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -611,6 +611,12 @@
         </div>
         <button class="btn-primary" id="authSubmit" onclick="submitAuth()">Login</button>
       </form>
+      <div class="divider" aria-hidden="true">ya</div>
+      <button type="button" class="soc-btn" id="googleAuthBtn" onclick="signInWithGoogle()">
+        <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.05 13.22l7.98 6.19C12.72 13.72 17.9 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.42 38.07 46.98 31.95 46.98 24.55z"/><path fill="#FBBC05" d="M11.03 28.59A14.4 14.4 0 0 1 10.25 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.58 10.78l8.45-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.17 2.3-6.1 0-11.28-4.22-12.97-9.91l-8.45 6.19C6.07 42.62 14.34 48 24 48z"/></svg>
+        <span>Google ke saath continue karein</span>
+      </button>
+      <div id="googleAuthErr" style="display:none;color:#b91c1c;text-align:center;font-size:12px;margin-top:9px"></div>
       <div id="forgotWrap" style="text-align:center;margin-top:10px">
         <a onclick="forgotPass()" style="font-size:12.5px;color:var(--green-dark);cursor:pointer;text-decoration:underline">Password bhool gaye?</a>
       </div>
@@ -735,10 +741,29 @@
         <input id="coPhone" type="tel" placeholder="03xx-xxxxxxx" />
         <div class="err">Enter a valid phone number</div>
       </div>
-      <div class="field" id="cfAddr">
+      <div class="field" id="cfEmail">
+        <label>Gmail ID / Email Address</label>
+        <input id="coEmail" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" />
+        <div class="err" id="coEmailErr">Valid Gmail ID / email address likhein</div>
+      </div>
+      <div class="field" id="deliveryChoice">
+        <label>Delivery kahan chahiye?</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+          <button type="button" id="deliverCurrentBtn" class="add" onclick="setDeliveryMode('current')" style="padding:11px 8px;white-space:normal">📍 Current location</button>
+          <button type="button" id="deliverAddressBtn" class="add" onclick="setDeliveryMode('address')" style="padding:11px 8px;white-space:normal">🏠 Address dena hai</button>
+        </div>
+        <div class="err" id="deliveryChoiceErr">Delivery ke liye current location ya address mein se ek choose karein</div>
+      </div>
+      <div class="field" id="cfAddr" style="display:none">
         <label>Delivery Address</label>
         <textarea id="coAddr" rows="2" placeholder="House #, street, area, city"></textarea>
         <div class="err">Required</div>
+      </div>
+      <div id="orderLocationBox" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:11px 12px;margin:-3px 0 14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div><b style="font-size:12.5px;color:#166534">📍 Current location</b><div id="orderLocationStatus" style="font-size:11px;color:#64748b;margin-top:2px">Place Order dabane par browser location ki permission mangega.</div></div>
+          <button type="button" class="add" style="white-space:nowrap" onclick="captureOrderLocation()">Location lein</button>
+        </div>
       </div>
       <div class="field">
         <label>Payment Method</label>
@@ -752,7 +777,7 @@
       <div class="field" style="margin-top:2px"><label>Voucher / Promo Code</label><div style="display:flex;gap:8px"><input id="coVoucher" placeholder="e.g. TT50, SAVE10" style="flex:1;text-transform:uppercase"><button class="add" style="width:auto;padding:0 18px" onclick="applyVoucher()">Apply</button></div><div id="voucherMsg" style="font-size:12px;margin-top:6px"></div></div>
       <div class="sumrow" id="coDiscRow" style="display:none"><span>Discount</span><span id="coDisc" style="color:var(--green)">- Rs 0</span></div>
       <div class="sumrow total" style="border-top:none;margin-top:4px"><span>Total to Pay</span><span id="coTotal">Rs 0</span></div>
-      <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+      <button class="btn-primary" id="placeOrderBtn" onclick="placeOrder()">Place Order</button>
     </div>
   </div>
 </div>
@@ -1064,7 +1089,7 @@
   </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
@@ -1174,6 +1199,7 @@ if(!CATEGORIES.some(c=>c.id==='all')){CATEGORIES.unshift({id:'all',name:'All',ic
 let cart=LS.get('tt_cart',{}), users=LS.get('tt_users',[]), session=LS.get('tt_session',null), ordersAll=LS.get('tt_orders',{});
 if(!users.some(u=>u.email===ADMIN_EMAIL)){users.push({name:'Store Admin',email:ADMIN_EMAIL,provider:'admin'});LS.set('tt_users',users);}
 let activeCat='all', query='', authMode='login', selectedPay='Cash on Delivery', pendingCheckout=false, editingId=null;
+let _orderLocation=null, _geoAttempted=false, _locationRequesting=false, deliveryMode=null;
 const $=s=>document.querySelector(s);
 const money=n=>CURRENCY+' '+Number(n).toLocaleString('en-PK');
 const currentUser=()=>users.find(u=>u.email===session)||null;
@@ -1306,6 +1332,47 @@ function forgotPass(){
   });
 }
 function authEmailFor(key){ return String(key)+'@teetoo9.com'; }
+function signInWithGoogle(){
+  var auth=window.fbAuth, btn=document.getElementById('googleAuthBtn'), err=document.getElementById('googleAuthErr');
+  if(err){ err.style.display='none'; err.textContent=''; }
+  if(!auth){ if(err){err.textContent='Connection ka masla — thori der baad koshish karein.';err.style.display='block';} return; }
+  if(btn){btn.disabled=true;btn.style.opacity='.65';btn.querySelector('span').textContent='Google khol rahe hain…';}
+  var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(provider).then(function(result){
+    return googleProfile(result.user).then(function(u){
+      session=u.email; LS.set('tt_session',session); clearAuthInputs();
+      toast('👋','Welcome to T.T, '+(u.name||'')+'!'); finishAuth();
+    });
+  }).catch(function(e){
+    var c=(e&&e.code)||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){
+      auth.signInWithRedirect(provider); return;
+    }
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request') return;
+    var msg=c==='auth/unauthorized-domain'?'Firebase Console mein is website ka domain Authorized domains mein add karein.'
+      :c==='auth/operation-not-allowed'?'Firebase Console mein Google sign-in provider enable karein.'
+      :c==='auth/account-exists-with-different-credential'?'Is email ka account pehle doosre login method se bana hua hai.'
+      :'Google sign-in nahi ho saka — dobara koshish karein.';
+    if(err){err.textContent=msg;err.style.display='block';} else toast('⚠️',msg);
+  }).finally(function(){ if(btn){btn.disabled=false;btn.style.opacity='';btn.querySelector('span').textContent='Google ke saath continue karein';} });
+}
+function googleProfile(user){
+  if(!user||!user.email) return Promise.reject(new Error('Google email missing'));
+  var key=String(user.email).toLowerCase();
+  var fallback={name:user.displayName||key.split('@')[0],email:key,phone:'',address:'',provider:'google',uid:user.uid,photoURL:user.photoURL||'',refCode:newRefCode(),refCount:0,referredBy:'',createdAt:Date.now(),lastSeen:Date.now()};
+  var ref=window.db?window.db.collection('users').doc(key):null;
+  var load=ref?ref.get().catch(function(){return null;}):Promise.resolve(null);
+  return load.then(function(d){
+    var existing=d&&d.exists?d.data():{};
+    var profile=Object.assign({},fallback,existing,{email:key,provider:'google',uid:user.uid,lastSeen:Date.now()});
+    if(!profile.name) profile.name=fallback.name;
+    if(!profile.refCode) profile.refCode=fallback.refCode;
+    if(!profile.createdAt) profile.createdAt=Date.now();
+    if(!profile.photoURL&&user.photoURL) profile.photoURL=user.photoURL;
+    upsertLocalUser(profile); if(ref) fbSaveUser(profile); return profile;
+  });
+}
 function upsertLocalUser(u){ var i=users.findIndex(function(x){ return x.email===u.email; }); if(i>=0) users[i]=u; else users.push(u); LS.set('tt_users',users); }
 function clearAuthInputs(){ $('#inName').value=''; $('#inEmail').value=''; $('#inPass').value=''; if($('#inAddr'))$('#inAddr').value=''; if($('#inRef'))$('#inRef').value=''; }
 function toggleForgot(){
@@ -2156,7 +2223,8 @@ function renderOrders(){
             +'<small style="font-size:11px;color:var(--muted)">'+esc(o.phone||o.userEmail||'')+'</small></span></div>')
           : ''; })()
       +'<div class="oitems">'+(items||'—')+'</div>'
-      +(o.address?'<div class="oaddr">📍 '+esc(o.address)+(o.phone?'<br>📞 '+esc(o.phone):'')+'</div>':'')
+      +(o.address?'<div class="oaddr">📍 '+esc(o.address) +(o.phone?'<br>📞 '+esc(o.phone):'')+(o.contactEmail?'<br>✉️ <a href=\"mailto:'+esc(o.contactEmail)+'\" style=\"color:var(--green-dark);font-weight:700\">'+esc(o.contactEmail)+'</a>':'')+'</div>':'')
+      +(o.location&&Number.isFinite(Number(o.location.lat))&&Number.isFinite(Number(o.location.lng))?'<a href="https://www.google.com/maps?q='+encodeURIComponent(Number(o.location.lat)+','+Number(o.location.lng))+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:8px 11px;border-radius:9px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;text-decoration:none">🗺️ Customer current location — Google Maps</a>':'')
       +'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;color:var(--muted)">'+esc(o.pay||'')+'</span><span class="oamt">'+money(o.total||0)+'</span></div>'
       +acts+'</div>';
   }).join('')+'</div>';
@@ -2225,22 +2293,69 @@ function startCheckout(){
   if(!cartCount()){ toast('🛒','Your cart is empty'); return; }
   if(!currentUser()){ pendingCheckout=true; closeCart(); openAuth(); toast('🔒','Please login to checkout'); return; }
   closeCart(); const u=currentUser();
-  $('#coName').value=u.name==='Store Admin'?'':u.name; voucher=null; if($('#coVoucher')){$('#coVoucher').value='';} if($('#voucherMsg')){$('#voucherMsg').textContent='';} updateCoTotal();
-  ['cfName','cfPhone','cfAddr'].forEach(f=>$('#'+f).classList.remove('invalid')); openModal('checkoutModal');
+  _orderLocation=null; _geoAttempted=false; _locationRequesting=false; deliveryMode=null;
+  var locStatus=document.getElementById('orderLocationStatus'); if(locStatus)locStatus.textContent='Place Order dabane par browser location ki permission mangega.';
+  var addrField=document.getElementById('cfAddr'),locBox=document.getElementById('orderLocationBox'),choiceErr=document.getElementById('deliveryChoiceErr');
+  if(addrField)addrField.style.display='none'; if(locBox)locBox.style.display='none'; if(choiceErr)choiceErr.style.display='none';
+  var a=document.getElementById('deliverCurrentBtn'),b=document.getElementById('deliverAddressBtn');
+  if(a){a.style.background='';a.style.borderColor='';} if(b){b.style.background='';b.style.borderColor='';}
+  $('#coAddr').value=u.address||'';
+  $('#coName').value=u.name==='Store Admin'?'':u.name;
+  $('#coEmail').value=(u.email&&/@/.test(u.email)&&!/@teetoo9\.com$/i.test(u.email))?u.email:'';
+  voucher=null; if($('#coVoucher')){$('#coVoucher').value='';} if($('#voucherMsg')){$('#voucherMsg').textContent='';} updateCoTotal();
+  ['cfName','cfPhone','cfEmail','cfAddr'].forEach(f=>$('#'+f).classList.remove('invalid')); openModal('checkoutModal');
+}
+function setDeliveryMode(mode){
+  deliveryMode=mode; _orderLocation=null; _geoAttempted=false;
+  var addrField=document.getElementById('cfAddr'),locBox=document.getElementById('orderLocationBox'),choiceErr=document.getElementById('deliveryChoiceErr');
+  if(addrField)addrField.style.display=mode==='address'?'block':'none';
+  if(locBox)locBox.style.display=mode==='current'?'block':'none';
+  if(choiceErr)choiceErr.style.display='none';
+  var a=document.getElementById('deliverCurrentBtn'),b=document.getElementById('deliverAddressBtn');
+  if(a){a.style.background=mode==='current'?'var(--green-soft)':'';a.style.borderColor=mode==='current'?'var(--green)':'';}
+  if(b){b.style.background=mode==='address'?'var(--green-soft)':'';b.style.borderColor=mode==='address'?'var(--green)':'';}
+  var af=document.getElementById('cfAddr'); if(af)af.classList.remove('invalid');
+}
+function captureOrderLocation(done){
+  var status=document.getElementById('orderLocationStatus');
+  if(_orderLocation){ if(status)status.textContent='✅ Location add ho gayi. Admin ko map link milega.'; if(done)done(true); return; }
+  if(!navigator.geolocation){ if(status)status.textContent='Location available nahi. Address option choose karein.'; if(done)done(false); return; }
+  if(status)status.textContent='Location li ja rahi hai…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    _orderLocation={lat:Number(pos.coords.latitude.toFixed(6)),lng:Number(pos.coords.longitude.toFixed(6)),accuracy:Math.round(pos.coords.accuracy||0)};
+    if(status)status.textContent='✅ Location add ho gayi. Admin ko map link milega.';
+    if(done)done(true);
+  },function(){
+    if(status)status.textContent='Location permission nahi mili. Address option choose karein ya permission allow karein.';
+    if(done)done(false);
+  },{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
 }
 function selectPay(el){ document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); selectedPay=el.dataset.pay; }
 function placeOrder(){
-  const name=$('#coName').value.trim(),phone=$('#coPhone').value.trim(),addr=$('#coAddr').value.trim(); let bad=false;
+  const name=$('#coName').value.trim(),phone=$('#coPhone').value.trim(),email=$('#coEmail').value.trim(),addr=$('#coAddr').value.trim(); let bad=false;
   if(!name){$('#cfName').classList.add('invalid');bad=true;} else $('#cfName').classList.remove('invalid');
   if(phone.replace(/\D/g,'').length<10){$('#cfPhone').classList.add('invalid');bad=true;} else $('#cfPhone').classList.remove('invalid');
-  if(!addr){$('#cfAddr').classList.add('invalid');bad=true;} else $('#cfAddr').classList.remove('invalid');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $('#cfEmail').classList.add('invalid'); bad=true; } else $('#cfEmail').classList.remove('invalid');
+  if(!deliveryMode){ var ce=document.getElementById('deliveryChoiceErr'); if(ce)ce.style.display='block'; bad=true; }
+  if(deliveryMode==='address'&&!addr){$('#cfAddr').classList.add('invalid');bad=true;} else $('#cfAddr').classList.remove('invalid');
   if(bad) return;
+  if(deliveryMode==='current'&&!_orderLocation){
+    if(_locationRequesting) return;
+    _locationRequesting=true;
+    var placeBtn=document.getElementById('placeOrderBtn'); if(placeBtn){placeBtn.disabled=true;placeBtn.textContent='Location check ho rahi hai…';}
+    captureOrderLocation(function(ok){
+      _locationRequesting=false;
+      if(placeBtn){placeBtn.disabled=false;placeBtn.textContent='Place Order';}
+      if(ok) placeOrder(); else toast('📍','Location share nahi hui. Address option choose karein ya location permission allow karein.');
+    });
+    return;
+  }
   const u=currentUser();
   var short=[];
   Object.entries(cart).forEach(function(e){ var p=findP(e[0]); if(p&&hasStock(p)&&e[1]>stockLeft(p)) short.push(p.name+' (sirf '+stockLeft(p)+')'); });
   if(short.length){ toast('📦','Stock kam hai: '+short.join(', ')); return; }
   const items=Object.entries(cart).map(([id,q])=>{ const p=findP(id); if(!p) return null; var sid=String(p.sellerId||''); return {name:p.name,emoji:p.emoji||'📦',qty:q,price:p.price,cost:(typeof p.cost==='number'?p.cost:0),pid:p.id,sellerId:sid,sellerName:sid?sellerName(sid):'',commRate:sid?sellerCommRate(sid):0}; }).filter(Boolean);
-  const order={id:'TT'+Date.now().toString().slice(-7),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),ts:Date.now(),items,total:Math.max(0,cartTotal()-voucherDiscount()),delivery:deliveryFee(),discount:voucherDiscount(),stockTaken:true,stockReturned:false,pay:selectedPay,voucher:voucher||undefined,status:'Confirmed',read:false,address:addr,phone,custName:name,custEmail:u.email};
+  const order={id:'TT'+Date.now().toString().slice(-7),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),ts:Date.now(),items,total:Math.max(0,cartTotal()-voucherDiscount()),delivery:deliveryFee(),discount:voucherDiscount(),stockTaken:true,stockReturned:false,pay:selectedPay,voucher:voucher||undefined,status:'Confirmed',read:false,address:deliveryMode==='address'?addr:'',deliveryMode,phone,contactEmail:email,custName:name,custEmail:u.email,location:deliveryMode==='current'&&_orderLocation?{lat:_orderLocation.lat,lng:_orderLocation.lng,accuracy:_orderLocation.accuracy}:undefined};
   if(!ordersAll[u.email]) ordersAll[u.email]=[];
   ordersAll[u.email].push(order); LS.set('tt_orders',ordersAll); fbSaveOrder(order,u.email);
   makeSellerLines(items,order.id,'Online',order.date,order.time);
@@ -4150,6 +4265,14 @@ if(window.fbAuth){
           var am=document.getElementById('acctModal');
           if(am&&am.classList.contains('show')&&typeof renderAcct==='function') renderAcct();
         });
+      } else if(user.providerData&&user.providerData.some(function(p){return p.providerId==='google.com';})){
+        googleProfile(user).then(function(u){
+          session=u.email; LS.set('tt_session',session); updateAcctLabel();
+          if(typeof startHeartbeat==='function') startHeartbeat();
+          if(typeof fbUserSync==='function') setTimeout(fbUserSync,300);
+          var am=document.getElementById('acctModal');
+          if(am&&am.classList.contains('show')&&typeof renderAcct==='function') renderAcct();
+        }).catch(function(e){console.warn('Google profile load failed',e);});
       } else if(session===ADMIN_EMAIL){ session=null; LS.set('tt_session',null); }
     }
     updateAcctLabel();
@@ -4750,5 +4873,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a634f0373f9d0048',t:'MTc5NjE1Nzk1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a634f0373f9d0048',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

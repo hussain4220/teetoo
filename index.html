@@ -533,7 +533,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#b9cddcdccdd6d6f9cddcdccdd6d68097dad6d4">&#128231; <span class="__cf_email__" data-cfemail="5b2f3e3e2f34341b2f3e3e2f34346275383436">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#72061717061d1d32061717061d1d4b5c111d1f">&#128231; <span class="__cf_email__" data-cfemail="e3978686978c8ca3978686978c8cdacd808c8e">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1329,26 +1329,48 @@ function switchTab(mode){
 function clearAuthErrors(){ ['fName','fEmail','fGmail','fAddr','fPass'].forEach(f=>$('#'+f).classList.remove('invalid')); }
 function forgotPass(){
   var el=document.getElementById('forgotNote'); if(!el) return;
-  var key=(($('#inEmail').value||'').trim().replace(/[^0-9@a-zA-Z.\-_]/g,''));
+  var raw=(($('#inEmail').value||'').trim());
+  var key=raw.replace(/[^0-9@a-zA-Z.\-_]/g,'');
   var show=function(bg,bd,col,html){ el.style.display='block'; el.style.background=bg; el.style.borderColor=bd; el.style.color=col; el.innerHTML=html; };
-  if(!key){ show('#fffbeb','#fde68a','#b45309','Pehle upar apna phone number ya admin email likhein.'); return; }
-  if(key!==ADMIN_EMAIL){
-    show('#fffbeb','#fde68a','#b45309','Aap phone number se login karte hain, is liye reset ka link bhejna mumkin nahi.<br>Naya password lagwane ke liye store se rabta karein: <b>'+esc(supportEmail())+'</b>');
+  if(!key){ show('#fffbeb','#fde68a','#b45309','Pehle apna registered phone number ya Gmail likhein.'); return; }
+  if(key.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+    if(!window.fbAuth){ show('#fef2f2','#fca5a5','#991b1b','Internet ka masla — thori der baad koshish karein.'); return; }
+    show('#f0fdf4','#bbf7d0','#15803d','Reset link bhej rahe hain…');
+    window.fbAuth.sendPasswordResetEmail(ADMIN_EMAIL).then(function(){show('#f0fdf4','#bbf7d0','#15803d','✅ Reset link admin email par bhej diya. Inbox aur Spam check karein.');}).catch(function(){show('#fef2f2','#fca5a5','#991b1b','Reset link nahi bhej sake — email/settings check karke dobara try karein.');});
     return;
   }
   if(!window.fbAuth){ show('#fef2f2','#fca5a5','#991b1b','Internet ka masla — thori der baad koshish karein.'); return; }
-  show('#f0fdf4','#bbf7d0','#15803d','Bhej rahe hain…');
-  window.fbAuth.sendPasswordResetEmail(ADMIN_EMAIL).then(function(){
-    show('#f0fdf4','#bbf7d0','#15803d','✅ Reset ka link <b>'+esc(ADMIN_EMAIL)+'</b> par bhej diya gaya. Inbox (aur Spam) dekhein.');
+  show('#f0fdf4','#bbf7d0','#15803d','Account check kar rahe hain…');
+  var emailInput=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(key);
+  var phoneKeyPromise=emailInput?phoneKeyForContactEmail(key.toLowerCase()):Promise.resolve(key.replace(/\D/g,''));
+  phoneKeyPromise.then(function(phoneKey){
+    if(!phoneKey) throw {code:'auth/user-not-found'};
+    return profileForPhoneKey(phoneKey).then(function(profile){
+      if(!profile||!profile.contactEmail) throw {code:'tt/no-recovery-email'};
+      var recoveryEmail=String(profile.contactEmail).trim().toLowerCase();
+      if(profile.firebaseAuthEmail!==recoveryEmail){ throw {code:'tt/legacy-account'}; }
+      return window.fbAuth.sendPasswordResetEmail(recoveryEmail).then(function(){return recoveryEmail;});
+    });
+  }).then(function(email){
+    show('#f0fdf4','#bbf7d0','#15803d','✅ Password reset link aap ke registered Gmail <b>'+esc(email)+'</b> par bhej diya. Inbox aur Spam check karein.');
   }).catch(function(e){
     var c=(e&&e.code)||'';
-    show('#fef2f2','#fca5a5','#991b1b',
-      c==='auth/too-many-requests' ? 'Bohat zyada koshishein — thori der baad try karein.'
-      : c==='auth/user-not-found'  ? 'Ye email Firebase mein registered nahi.'
-      : 'Link nahi bhej sake — dobara koshish karein.');
+    if(c==='tt/legacy-account') show('#fffbeb','#fde68a','#92400e','Ye pehle se bana hua account hai. Reset email activate karne ke liye agar password yaad hai to ek dafa login karein; warna store support se rabta karein: <b>'+esc(supportEmail())+'</b>');
+    else if(c==='tt/no-recovery-email'||c==='auth/user-not-found') show('#fffbeb','#fde68a','#92400e','Is phone/Gmail ke sath recovery Gmail wala account nahi mila. Registered details check karein ya support se rabta karein: <b>'+esc(supportEmail())+'</b>');
+    else if(c==='auth/too-many-requests') show('#fef2f2','#fca5a5','#991b1b','Bohat zyada koshishein — thori der baad try karein.');
+    else show('#fef2f2','#fca5a5','#991b1b','Reset link nahi bhej sake. Dobara koshish karein ya support se rabta karein.');
   });
 }
 function authEmailFor(key){ return String(key)+'@teetoo9.com'; }
+function profileForPhoneKey(key){
+  key=String(key||'').replace(/\D/g,'');
+  var cached=(users||[]).filter(function(u){return String(u.phone||u.email||'').replace(/\D/g,'')===key;});
+  if(window.db) return window.db.collection('users').doc(key).get().then(function(d){return d&&d.exists?d.data():(cached[0]||null);}).catch(function(){return cached[0]||null;});
+  return Promise.resolve(cached[0]||null);
+}
+function firebaseEmailForProfile(key,profile){
+  return profile&&profile.firebaseAuthEmail?String(profile.firebaseAuthEmail).toLowerCase():authEmailFor(key);
+}
 function phoneKeyForContactEmail(email){
   email=String(email||'').trim().toLowerCase();
   var cached=(users||[]).filter(function(u){return String(u.contactEmail||'').trim().toLowerCase()===email;});
@@ -1465,23 +1487,24 @@ function submitAuth(){
     return;
   }
 
-  var authEmail=authEmailFor(key);
   authBusy(true);
 
   if(authMode==='register'){
+    var authEmail=gmail;
     window.fbAuth.createUserWithEmailAndPassword(authEmail,pass).then(function(cred){
       var refInput=($('#inRef')?$('#inRef').value.trim().toUpperCase():'');
-      var nu={name:name,email:key,contactEmail:gmail,phone:phoneDigits,address:addr,provider:'phone',uid:cred.user.uid,
+      var nu={name:name,email:key,contactEmail:gmail,firebaseAuthEmail:gmail,phone:phoneDigits,address:addr,provider:'phone',uid:cred.user.uid,
               refCode:newRefCode(),refCount:0,referredBy:refInput||'',
               createdAt:Date.now(),lastSeen:Date.now()};
       upsertLocalUser(nu); fbSaveUser(nu);
+      try{cred.user.sendEmailVerification();}catch(_verifyErr){}
       session=key; LS.set('tt_session',session); authBusy(false);
       if(refInput) toast('🎉','Referral code laga diya');
-      else toast('🌿','Welcome to T.T, '+name.split(' ')[0]+'!');
+      else toast('🌿','Welcome to T.T, '+name.split(' ')[0]+'! Gmail verify karein taa-ke password reset mil sake.');
       clearAuthInputs(); finishAuth(); if(typeof startHeartbeat==='function') startHeartbeat();
     }).catch(function(e){
       authBusy(false); var c=(e&&e.code)||'';
-      if(c==='auth/email-already-in-use') authFail('email','Ye phone pehle se registered hai — Login karein');
+      if(c==='auth/email-already-in-use') authFail('email','Ye phone ya Gmail pehle se registered hai — Login karein ya sahi Gmail use karein');
       else if(c==='auth/weak-password') authFail('pass','Password kam se kam 6 characters');
       else if(c==='auth/network-request-failed') authFail('pass','Internet ka masla — dobara koshish karein');
       else authFail('pass','Register nahi ho saka — dobara koshish karein');
@@ -1494,8 +1517,18 @@ function submitAuth(){
   keyPromise.then(function(resolvedKey){
     if(!resolvedKey){ throw {code:'auth/user-not-found'}; }
     key=resolvedKey;
-    return window.fbAuth.signInWithEmailAndPassword(authEmailFor(key),pass).then(function(cred){
-      return loadOwnProfile(key,cred.user.uid);
+    return profileForPhoneKey(key).then(function(profile){
+      var authEmail=firebaseEmailForProfile(key,profile);
+      return window.fbAuth.signInWithEmailAndPassword(authEmail,pass).then(function(cred){
+        return loadOwnProfile(key,cred.user.uid).then(function(u){
+          if(!u.firebaseAuthEmail&&u.contactEmail){
+            return cred.user.updateEmail(String(u.contactEmail).trim().toLowerCase()).then(function(){
+              u.firebaseAuthEmail=String(u.contactEmail).trim().toLowerCase(); fbSaveUser(u); upsertLocalUser(u); return u;
+            }).catch(function(){return u;});
+          }
+          return u;
+        });
+      });
     });
   }).then(function(u){
     session=key; LS.set('tt_session',session); authBusy(false);
@@ -1517,6 +1550,30 @@ function logout(){ if(typeof fbUserSyncStop==='function') fbUserSyncStop(); _sel
 function updateAcctLabel(){ const u=currentUser(); $('#acctLabel').textContent=u?(isAdmin()?'Admin':u.name.split(' ')[0]):'Login'; const ea=document.getElementById('editAds'); if(ea)ea.style.display=isAdmin()?'block':'none'; const bb=document.getElementById('billBtn'); if(bb)bb.style.display='none'; const mb=document.getElementById('msgsBtn'); if(mb)mb.style.display='none'; var ob=document.getElementById('ordersBtn'); if(ob)ob.style.display='none'; var sb=document.getElementById('salesBtn'); if(sb)sb.style.display='none'; var pb=document.getElementById('purchaseBtn'); if(pb)pb.style.display='none'; var sb2=document.getElementById('sellersBtn'); if(sb2)sb2.style.display='none'; var jb=document.getElementById('jobBtn'); if(jb){ jb.style.display=isAdmin()?'none':'flex'; jb.title=isAdmin()?'Employees':'Apply for Job'; } var jbl=document.getElementById('jobBtnLabel'); if(jbl) jbl.textContent=isAdmin()?'Employee':'Job'; var njl=document.getElementById('navJobLabel'); if(njl) njl.textContent=isAdmin()?'Employee':'Job'; updateMsgBadge(); if(typeof updateOrdersBadge==='function')updateOrdersBadge(); if(typeof updateJobsBadge==='function')updateJobsBadge(); if(typeof updateSellersBadge==='function')updateSellersBadge(); if(typeof updateSellerBadge==='function')updateSellerBadge(); if(typeof updateShopBtn==='function')updateShopBtn(); if(typeof renderRail==='function')renderRail(); if(typeof applySettings==='function')applySettings(); if(typeof syncMyOrdersUI==='function')syncMyOrdersUI(); }
 
 function openAcctPanel(){ renderAcct(); openModal('acctModal'); if(!isAdmin()&&isApprovedSeller()) setTimeout(function(){ markSalesSeen(); },1500); }
+function passwordSettingsSection(u){
+  if(!u||u.provider==='google') return '<div class="acct-sec"><h4>Security</h4><div class="admin-panel" style="font-size:12.5px;color:var(--muted)">Aap Google se sign in karte hain; password Google Account settings mein manage hota hai.</div></div>';
+  return '<div class="acct-sec"><h4>Security</h4><div class="admin-panel"><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Apne account ka password yahan update karein.</div><div class="field"><label>Current password</label><input id="cpCurrent" type="password" autocomplete="current-password" placeholder="Current password"></div><div class="field"><label>New password</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field"><label>Confirm new password</label><input id="cpConfirm" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><div id="cpErr" style="display:none;color:#b91c1c;font-size:12px;margin-bottom:10px"></div><button class="add" id="cpSaveBtn" style="width:100%;background:var(--green);color:#fff;border-color:var(--green)" onclick="changeAccountPassword()">🔐 Change Password</button></div></div>';
+}
+function changeAccountPassword(){
+  var msg=document.getElementById('cpErr'),btn=document.getElementById('cpSaveBtn');
+  var show=function(t){if(msg){msg.textContent=t;msg.style.display='block';}};
+  if(msg){msg.textContent='';msg.style.display='none';}
+  var current=document.getElementById('cpCurrent').value,newPass=document.getElementById('cpNew').value,confirmPass=document.getElementById('cpConfirm').value;
+  if(newPass.length<6){show('New password kam az kam 6 characters ka hona chahiye.');return;}
+  if(newPass!==confirmPass){show('New password aur confirmation match nahi karte.');return;}
+  var fbUser=window.fbAuth&&window.fbAuth.currentUser;
+  if(!fbUser){show('Session expire ho gayi; dobara login karein.');return;}
+  if(!(fbUser.providerData||[]).some(function(p){return p.providerId==='password';})){show('Is account ka password Google Account se manage hota hai.');return;}
+  if(btn){btn.disabled=true;btn.textContent='Updating…';}
+  var credential=firebase.auth.EmailAuthProvider.credential(fbUser.email,current);
+  fbUser.reauthenticateWithCredential(credential).then(function(){return fbUser.updatePassword(newPass);}).then(function(){
+    ['cpCurrent','cpNew','cpConfirm'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+    toast('✅','Password successfully change ho gaya.');
+  }).catch(function(e){
+    var c=e&&e.code||'';
+    show(c==='auth/wrong-password'||c==='auth/invalid-credential'?'Current password ghalat hai.':c==='auth/weak-password'?'New password kam az kam 6 characters ka rakhein.':'Password update nahi ho saka; dobara login karke try karein.');
+  }).finally(function(){if(btn){btn.disabled=false;btn.textContent='🔐 Change Password';}});
+}
 function renderAcct(){
   const u=currentUser();
   const _fbMine=allOrders.filter(function(o){return o.userEmail===u.email;}); const orders=_fbMine.length?_fbMine:(ordersAll[u.email]||[]).slice().reverse();
@@ -1529,6 +1586,7 @@ function renderAcct(){
   const ordersHtml=orders.length?orders.map(o=>`<div class="order"><div class="order-top"><b>${o.id}</b><span class="st">${o.status}</span></div><div class="items">${o.items.map(i=>`${i.emoji} ${i.name} ×${i.qty}`).join('  ·  ')}</div><div class="ordfoot"><span>${o.date} · ${o.pay}</span><b>${money(o.total)}</b></div></div>`).join(''):`<div class="empty" style="padding:26px"><div class="big">📦</div><h3>No orders yet</h3><p>Your orders will appear here.</p></div>`;
   $('#acctContent').innerHTML=`<div class="acct-hero"><div class="avatar">${isAdmin()?'🛠️':initials}</div><div><h3>${u.name} ${isAdmin()?'<span class="admin-badge">MASTER</span>':''}</h3><p>${u.email} · <span class="prov">${provLabel}</span></p></div></div>
     <div class="acct-stats"><div class="stat"><b>${orders.length}</b><small>Orders</small></div><div class="stat"><b>${money(spent).replace('Rs ','Rs')}</b><small>${isAdmin()?'Sales':'Spent'}</small></div><div class="stat"><b>${isAdmin()?catalog.length:cartCount()}</b><small>${isAdmin()?'Products':'In Cart'}</small></div></div>
+    ${!isAdmin()?passwordSettingsSection(u):''}
     ${adminSection}
     ${isAdmin()?customersSection():''}
     ${isAdmin()?jobsSection():''}
@@ -4925,6 +4983,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63d64fb6d4ef431',t:'MTc5NjI0NjYyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63d64fb6d4ef431',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -424,6 +424,10 @@
   #editAds:hover{background:rgba(0,0,0,.62)}
   .wish{position:absolute;bottom:8px;right:8px;z-index:2;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18);line-height:1;padding:0}
   .wish:hover{transform:scale(1.1)}
+  .admin-product-tools{position:absolute;top:8px;right:8px;z-index:7;display:flex;gap:6px}
+  .admin-product-tools button{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.96);color:#334155;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:16px;line-height:1}
+  .admin-product-tools button:hover{transform:translateY(-1px);background:#fff}
+  .admin-product-tools .apt-del{color:#dc2626}
   #sortSel{outline:none;cursor:pointer}
   .inv-doc{font-family:'Segoe UI',Arial,sans-serif;color:#111;max-width:720px;margin:0 auto;padding:24px}
   .inv-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #f57224;padding-bottom:14px}
@@ -529,7 +533,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#493d2c2c3d2626093d2c2c3d262670672a2624">&#128231; <span class="__cf_email__" data-cfemail="1a6e7f7f6e75755a6e7f7f6e75752334797577">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#90e4f5f5e4ffffd0e4f5f5e4ffffa9bef3fffd">&#128231; <span class="__cf_email__" data-cfemail="1f6b7a7a6b70705f6b7a7a6b707026317c7072">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -561,6 +565,9 @@
   </div>
   <div class="grid" id="grid"></div>
 </main>
+<footer style="text-align:center;padding:18px 12px 100px;color:var(--muted);font-size:12px">
+  <a href="/privacy-policy.html" style="color:var(--green-dark);font-weight:700;text-decoration:underline">Privacy Policy</a>
+</footer>
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 <aside class="drawer" id="cartDrawer">
@@ -1243,6 +1250,8 @@ function renderGrid(){
   if(!list.length){ $('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><h3>No products found</h3><p>Try a different search or category.</p></div>`; return; }
   $('#grid').innerHTML=list.map(p=>{
     const off=p.old?Math.round((1-p.price/p.old)*100):0;
+    const manageProduct=typeof canManage==='function'&&canManage(p);
+    const adminTools=manageProduct?`<div class="admin-product-tools" aria-label="Product management"><button type="button" title="Edit product" aria-label="Edit ${esc(p.name)}" onclick="event.stopPropagation();openEditProduct(${p.id})">✏️</button><button type="button" class="apt-del" title="Delete product" aria-label="Delete ${esc(p.name)}" onclick="event.stopPropagation();deleteProduct(${p.id})">🗑</button></div>`:'';
     const qty=cart[p.id]||0;
     const oos=!inStock(p);
     const ctrl=oos
@@ -1251,7 +1260,7 @@ function renderGrid(){
       ?`<div class="qty-mini"><button onclick="changeQty(${p.id},-1)" title="Kam karein">−</button><span>${qty}</span><button onclick="changeQty(${p.id},1)" title="Aur daalein">+</button></div>`
       :`<button class="add btn-cart" onclick="changeQty(${p.id},1)" title="Cart mein daalein">\ud83d\uded2</button>`)+`</div>`;
     const lowTag=(!oos&&hasStock(p)&&p.stock<=lowStockLimit())?`<span style="position:absolute;bottom:8px;left:8px;z-index:2;background:#fef3c7;color:#92600a;font-size:10px;font-weight:800;padding:3px 8px;border-radius:7px">Sirf ${p.stock} bache</span>`:'';
-    return `<div class="card"><div class="card-img" style="background:${CAT_BG[p.cat]||'#eef2f0'}"><button class="wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" title="Wishlist">${wishlist.includes(p.id)?'❤️':'🤍'}</button>${p.img?`<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy" data-id="${p.id}" onerror="imgFallback(this)" onclick="openProductView(${p.id})" style="cursor:pointer">`:''}<span class="emoji" style="display:${p.img?'none':'grid'};cursor:pointer" onclick="openProductView(${p.id})">${emojiOf(p)}</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}${off>0?`<span class="off">-${off}%</span>`:''}${lowTag}${oos?`<div style="position:absolute;inset:0;background:rgba(255,255,255,.66);display:grid;place-items:center;font-weight:800;font-size:13px;color:#64748b;letter-spacing:.5px;pointer-events:none">OUT OF STOCK</div>`:''}</div>
+    return `<div class="card">${adminTools}<div class="card-img" style="background:${CAT_BG[p.cat]||'#eef2f0'}"><button class="wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" title="Wishlist">${wishlist.includes(p.id)?'❤️':'🤍'}</button>${p.img?`<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy" data-id="${p.id}" onerror="imgFallback(this)" onclick="openProductView(${p.id})" style="cursor:pointer">`:''}<span class="emoji" style="display:${p.img?'none':'grid'};cursor:pointer" onclick="openProductView(${p.id})">${emojiOf(p)}</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}${off>0?`<span class="off">-${off}%</span>`:''}${lowTag}${oos?`<div style="position:absolute;inset:0;background:rgba(255,255,255,.66);display:grid;place-items:center;font-weight:800;font-size:13px;color:#64748b;letter-spacing:.5px;pointer-events:none">OUT OF STOCK</div>`:''}</div>
       <div class="card-body"><span class="rate">⭐ ${(p.rating||4.5).toFixed(1)}</span><h3 onclick="openProductView(${p.id})" style="cursor:pointer">${p.name}</h3><div class="unit">${p.unit||''}</div>
       ${p.sellerId?`<div style="display:inline-flex;align-items:center;gap:4px;background:#faf5ff;border:1px solid #e9d5ff;border-radius:7px;padding:2px 7px;margin:-4px 0 8px;font-size:10px;font-weight:700;color:#6b21a8;max-width:100%;overflow:hidden"><span style="font-size:11px">🏪</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Sold by ${esc(p.sellerName||sellerName(p.sellerId)||'Seller')}</span></div>`:''}
       <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>${ctrl}</div></div>`;
@@ -3710,7 +3719,8 @@ function renderSellers(){
 }
 var railOpen=true;
 var railExpanded=false;
-function toggleRail(){ railExpanded=!railExpanded; var r=document.getElementById('admRail'); if(r)r.classList.toggle('expanded',railExpanded); }
+function toggleRail(){ railOpen=!railOpen; var r=document.getElementById('admRail'); if(r)r.classList.toggle('expanded',railExpanded); if(typeof renderRail==='function')renderRail(); }
+function closeRail(){ railOpen=false; var r=document.getElementById('admRail'); if(r)r.classList.remove('on'); }
 var ONLINE_MS=3*60*1000, ADMIN_ONLINE_MS=6*60*1000, _hbT=null, _adminPing=0, subQuery='';
 var presence={adminSeen:0};
 function shopOnline(){ return (Date.now()-(presence.adminSeen||0))<ADMIN_ONLINE_MS; }
@@ -3895,7 +3905,7 @@ function renderRail(){
     ['⚙️','Settings','openAccount()',0]
   ];
   r.innerHTML=items.map(function(it){
-    return '<button class="rbtn" onclick="'+it[2]+'" title="'+it[1]+'"><span class="em">'+it[0]+'</span><span class="lbl">'+it[1]+'</span>'
+    return '<button class="rbtn" onclick="'+it[2]+';closeRail()" title="'+it[1]+'"><span class="em">'+it[0]+'</span><span class="lbl">'+it[1]+'</span>'
       +(it[3]?'<span class="rc" style="display:grid">'+it[3]+'</span>':'')+'</button>';
   }).join('');
 }
@@ -4880,6 +4890,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635081f9e05516f',t:'MTc5NjE1ODkzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635081f9e05516f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63d1bf34817909f',t:'MTc5NjI0MzYzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63d1bf34817909f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

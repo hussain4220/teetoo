@@ -533,7 +533,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#90e4f5f5e4ffffd0e4f5f5e4ffffa9bef3fffd">&#128231; <span class="__cf_email__" data-cfemail="1f6b7a7a6b70705f6b7a7a6b707026317c7072">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#b9cddcdccdd6d6f9cddcdccdd6d68097dad6d4">&#128231; <span class="__cf_email__" data-cfemail="5b2f3e3e2f34341b2f3e3e2f34346275383436">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -604,8 +604,8 @@
           <div class="err">Please enter your name</div>
         </div>
         <div class="field" id="fEmail">
-          <label>Phone Number</label>
-          <input id="inEmail" type="tel" placeholder="03xx-xxxxxxx" />
+          <label>Email or Phone Number</label>
+          <input id="inEmail" type="text" placeholder="Email or Phone Number" />
           <div class="err" id="emailErr">Sahi phone number likhein</div>
         </div>
         <div class="field" id="fGmail" style="display:none">
@@ -624,7 +624,10 @@
         </div>
         <div class="field" id="fPass">
           <label>Password</label>
-          <input id="inPass" type="password" placeholder="Min 4 characters" />
+          <div style="position:relative">
+            <input id="inPass" type="password" placeholder="Min 6 characters" autocomplete="current-password" style="padding-right:50px" />
+            <button type="button" id="togglePassBtn" onclick="togglePasswordVisibility()" aria-label="Show password" aria-pressed="false" title="Show password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:9px;color:#64748b;font-size:18px;display:grid;place-items:center">👁️</button>
+          </div>
           <div class="err" id="passErr">Password kam se kam 6 characters</div>
         </div>
         <button class="btn-primary" id="authSubmit" onclick="submitAuth()">Login</button>
@@ -824,7 +827,7 @@
         <div class="field" id="sfPhone"><label>Phone Number</label><input id="sPhone" type="tel" placeholder="03XX-XXXXXXX"><div class="err">Required</div></div>
         <div class="field" id="sfAddr"><label>Dukaan ka pata</label><input id="sAddr" placeholder="Poora pata, area, city"><div class="err">Required</div></div>
         <div class="row2">
-          <div class="field" id="sfCnic" style="flex:1"><label>CNIC Number</label><input id="sCnic" placeholder="35202-1234567-1"><div class="err">Required</div></div>
+          <div class="field" id="sfCnic" style="flex:1"><label>CNIC Number (13 digits)</label><input id="sCnic" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1"><div class="err">Valid 13-digit CNIC likhein</div></div>
           <div class="field" id="sfBank" style="flex:1"><label>Bank / JazzCash account</label><input id="sBank" placeholder="Payout is par aayega"><div class="err">Required</div></div>
         </div>
         <div id="sellCommNote" style="background:#fff5ef;border:1px solid var(--green-light);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink);margin-bottom:14px"></div>
@@ -908,7 +911,7 @@
       <div class="field" id="jfAddr"><label>Address</label><input id="jAddr" placeholder="Ghar ka pura pata"><div class="err">Required</div></div>
       <div class="field" id="jfFather"><label>Father Name</label><input id="jFather" placeholder="Walid ka naam"><div class="err">Required</div></div>
       <div class="field" id="jfCity"><label>City</label><input id="jCity" placeholder="e.g. Islamabad"><div class="err">Required</div></div>
-      <div class="field" id="jfId"><label>Professional ID Card Number</label><input id="jIdCard" placeholder="ID card number"><div class="err">Required</div></div>
+      <div class="field" id="jfId"><label>CNIC Number (13 digits)</label><input id="jIdCard" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1"><div class="err">Valid 13-digit CNIC likhein</div></div>
       <div class="row2">
         <div class="field" id="jfGender" style="flex:1"><label>Gender</label><select id="jGender"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select><div class="err">Required</div></div>
         <div class="field" id="jfEdu" style="flex:1"><label>Education</label><input id="jEdu" placeholder="e.g. Matric, FA, BA"><div class="err">Required</div></div>
@@ -1319,7 +1322,7 @@ function switchTab(mode){
   $('#fName').style.display=mode==='register'?'block':'none'; var _fg=document.getElementById('fGmail'); if(_fg)_fg.style.display=mode==='register'?'block':'none'; var _fa=document.getElementById('fAddr'); if(_fa)_fa.style.display=mode==='register'?'block':'none'; var _fr=document.getElementById('fRef'); if(_fr)_fr.style.display=mode==='register'?'block':'none';
   $('#authTitle').textContent=mode==='register'?'Create your T.T account':'Welcome back to T.T';
   $('#authSub').textContent=mode==='register'?'Sign up in seconds and start shopping':'Login to your account to continue';
-  $('#authSubmit').textContent=mode==='register'?'Create Account':'Login'; var _ie=document.getElementById('inEmail'); if(_ie){ _ie.type=(mode==='register')?'tel':'text'; _ie.setAttribute('inputmode',(mode==='register')?'tel':'text'); _ie.placeholder=(mode==='register')?'03xx-xxxxxxx':'Phone number ya admin email'; }
+  $('#authSubmit').textContent=mode==='register'?'Create Account':'Login'; var _ie=document.getElementById('inEmail'); if(_ie){ _ie.type=(mode==='register')?'tel':'text'; _ie.setAttribute('inputmode',(mode==='register')?'tel':'text'); _ie.placeholder=(mode==='register')?'03xx-xxxxxxx':'Email or Phone Number'; var _il=document.querySelector('#fEmail label'); if(_il)_il.textContent=(mode==='register')?'Phone Number':'Email or Phone Number'; }
   $('#authSwitchNote').innerHTML=mode==='register'?'Already have an account? <a onclick="switchTab(\'login\')">Login</a>':'New to T.T? <a onclick="switchTab(\'register\')">Create an account</a>';
   clearAuthErrors();
 }
@@ -1346,6 +1349,23 @@ function forgotPass(){
   });
 }
 function authEmailFor(key){ return String(key)+'@teetoo9.com'; }
+function phoneKeyForContactEmail(email){
+  email=String(email||'').trim().toLowerCase();
+  var cached=(users||[]).filter(function(u){return String(u.contactEmail||'').trim().toLowerCase()===email;});
+  function result(list){
+    if(!list||!list.length) return '';
+    if(list.length>1) throw {code:'auth/email-ambiguous'};
+    return String(list[0].phone||list[0].email||'').replace(/\D/g,'');
+  }
+  if(cached.length){ try{return Promise.resolve(result(cached));}catch(e){return Promise.reject(e);} }
+  if(!window.db) return Promise.resolve('');
+  return window.db.collection('users').where('contactEmail','==',email).limit(2).get().then(function(snap){
+    return result(snap.docs.map(function(d){return d.data()||{};}));
+  }).catch(function(){
+    var again=(users||[]).filter(function(u){return String(u.contactEmail||'').trim().toLowerCase()===email;});
+    return result(again);
+  });
+}
 function signInWithGoogle(){
   var auth=window.fbAuth, btn=document.getElementById('googleAuthBtn'), err=document.getElementById('googleAuthErr');
   if(err){ err.style.display='none'; err.textContent=''; }
@@ -1388,7 +1408,13 @@ function googleProfile(user){
   });
 }
 function upsertLocalUser(u){ var i=users.findIndex(function(x){ return x.email===u.email; }); if(i>=0) users[i]=u; else users.push(u); LS.set('tt_users',users); }
-function clearAuthInputs(){ $('#inName').value=''; $('#inEmail').value=''; if($('#inGmail'))$('#inGmail').value=''; $('#inPass').value=''; if($('#inAddr'))$('#inAddr').value=''; if($('#inRef'))$('#inRef').value=''; }
+function togglePasswordVisibility(){
+  var input=document.getElementById('inPass'),btn=document.getElementById('togglePassBtn'); if(!input||!btn)return;
+  var show=input.type==='password'; input.type=show?'text':'password';
+  btn.textContent=show?'🙈':'👁️'; btn.setAttribute('aria-pressed',show?'true':'false');
+  btn.setAttribute('aria-label',show?'Hide password':'Show password'); btn.title=show?'Hide password':'Show password';
+}
+function clearAuthInputs(){ $('#inName').value=''; $('#inEmail').value=''; if($('#inGmail'))$('#inGmail').value=''; $('#inPass').value=''; if($('#inAddr'))$('#inAddr').value=''; if($('#inRef'))$('#inRef').value=''; var pi=document.getElementById('inPass'),pb=document.getElementById('togglePassBtn'); if(pi&&pb&&pi.type!=='password'){pi.type='password';pb.textContent='👁️';pb.setAttribute('aria-pressed','false');pb.setAttribute('aria-label','Show password');pb.title='Show password';} }
 function toggleForgot(){
   var w=document.getElementById('forgotWrap'), n=document.getElementById('forgotNote');
   if(w) w.style.display=(authMode==='register')?'none':'block';
@@ -1421,7 +1447,8 @@ function submitAuth(){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(gmail)){ $('#fGmail').classList.add('invalid'); bad=true; }
     if(!addr){ $('#fAddr').classList.add('invalid'); bad=true; }
   } else {
-    if(!(isAdminId||phoneDigits.length>=10)){ authFail('email','Apna phone number likhein'); bad=true; }
+    var isContactEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
+    if(!(isAdminId||isContactEmail||phoneDigits.length>=10)){ authFail('email','Phone number ya valid email address likhein'); bad=true; }
   }
   if(pass.length<6){ authFail('pass','Password kam se kam 6 characters'); bad=true; }
   if(bad) return;
@@ -1462,16 +1489,23 @@ function submitAuth(){
     return;
   }
 
-  window.fbAuth.signInWithEmailAndPassword(authEmail,pass).then(function(cred){
-    return loadOwnProfile(key,cred.user.uid);
+  var isContactEmailLogin=raw.indexOf('@')>0;
+  var keyPromise=isContactEmailLogin?phoneKeyForContactEmail(raw.toLowerCase()):Promise.resolve(key);
+  keyPromise.then(function(resolvedKey){
+    if(!resolvedKey){ throw {code:'auth/user-not-found'}; }
+    key=resolvedKey;
+    return window.fbAuth.signInWithEmailAndPassword(authEmailFor(key),pass).then(function(cred){
+      return loadOwnProfile(key,cred.user.uid);
+    });
   }).then(function(u){
     session=key; LS.set('tt_session',session); authBusy(false);
     toast('👋','Welcome back, '+((u&&u.name)?u.name.split(' ')[0]:'')+'!');
     clearAuthInputs(); finishAuth();
   }).catch(function(e){
     authBusy(false); var c=(e&&e.code)||'';
-    if(c==='auth/user-not-found') authFail('pass','Ye number registered nahi — pehle Register karein');
-    else if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials') authFail('pass','Ghalat phone ya password');
+    if(c==='auth/user-not-found') authFail('email','Is phone/email ka account nahi mila — pehle Register karein');
+    else if(c==='auth/email-ambiguous') authFail('email','Is email par multiple accounts hain — phone number se login karein');
+    else if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials') authFail('pass','Ghalat phone/email ya password');
     else if(c==='auth/too-many-requests') authFail('pass','Bohat zyada koshishein — thori der baad try karein');
     else if(c==='auth/network-request-failed') authFail('pass','Internet ka masla — dobara koshish karein');
     else authFail('pass','Login nahi ho saka — dobara koshish karein');
@@ -3373,12 +3407,12 @@ function mySalesSection(){
       +'<td style="padding:12px 8px;text-align:right"><b style="font-size:15px;color:#7c3aed">'+money(tN)+'</b></td>'
     +'</tr></tfoot></table></div></div>';
 }
-function jobApplySection(){ if(isAdmin())return ''; var app=myJobApp(); return '<div class="acct-sec"><h4>Apply for Job</h4><div class="admin-panel" style="background:#f7fbf8;border-color:var(--line);text-align:center">'+(app?'<div style="font-size:12px;color:var(--green-dark);font-weight:700;margin-bottom:8px">✅ Application submitted — '+esc(app.date||'')+'</div>':'<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Hamare saath kaam karne ke liye apply karein — naam, phone, address, father name, city aur professional ID card number chahiye.</div>')+'<button class="add" style="width:auto;padding:8px 20px;margin:0 auto;background:var(--green);color:#fff" onclick="openJobApply()">'+(app?'✏️ Update Application':'💼 Apply Now')+'</button></div></div>'; }
+function jobApplySection(){ if(isAdmin())return ''; var app=myJobApp(); return '<div class="acct-sec"><h4>Apply for Job</h4><div class="admin-panel" style="background:#f7fbf8;border-color:var(--line);text-align:center">'+(app?'<div style="font-size:12px;color:var(--green-dark);font-weight:700;margin-bottom:8px">✅ Application submitted — '+esc(app.date||'')+'</div>':'<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Hamare saath kaam karne ke liye apply karein — naam, phone, address, father name, city aur CNIC number chahiye.</div>')+'<button class="add" style="width:auto;padding:8px 20px;margin:0 auto;background:var(--green);color:#fff" onclick="openJobApply()">'+(app?'✏️ Update Application':'💼 Apply Now')+'</button></div></div>'; }
 function fillJobForm(){ var u=currentUser(); var app=myJobApp(); if(!document.getElementById('jName')) return; $('#jName').value=app?(app.name||''):(u?u.name||'':''); $('#jPhone').value=app?(app.phone||''):(u?u.phone||'':''); $('#jAddr').value=app?(app.address||''):(u?u.address||'':''); $('#jFather').value=app?(app.father||''):''; $('#jCity').value=app?(app.city||''):''; $('#jIdCard').value=app?(app.idCard||''):''; $('#jGender').value=app?(app.gender||''):''; $('#jEdu').value=app?(app.education||''):''; $('#jExp').value=app?(app.experience||''):''; ['jfName','jfPhone','jfAddr','jfFather','jfCity','jfId','jfGender','jfEdu','jfExp'].forEach(function(id){ var el=document.getElementById(id); if(el)el.classList.remove('invalid'); }); var t=document.getElementById('jobModalNote'); if(t) t.style.display=app?'block':'none'; if(t) t.innerHTML=app?('\u2705 Aap ki application pehle se mojood hai \u2014 yahan se update kar sakte hain.'+(app.refCode?(' Referral code: <b>'+esc(app.refCode)+'</b>'):'')):''; }
 function openJobApply(){ if(isAdmin()){ closeModal('acctModal'); openJobsAdmin(); return; } if(!currentUser()){ closeModal('acctModal'); toast('\ud83d\udd12','Pehle login karein \u2014 job apply karne ke liye account zaroori hai'); openAuth(); return; } fillJobForm(); closeModal('acctModal'); closeModal('authModal'); openModal('jobModal'); }
 function submitJobApply(){
   if(isAdmin()){ toast('💼','Admin job apply nahi kar sakte'); return; }
-  var name=$('#jName').value.trim(), phone=$('#jPhone').value.trim().replace(/[^0-9]/g,''), addr=$('#jAddr').value.trim(), father=$('#jFather').value.trim(), city=$('#jCity').value.trim(), idc=$('#jIdCard').value.trim(), gen=$('#jGender').value, edu=$('#jEdu').value.trim(), exp=$('#jExp').value.trim();
+  var name=$('#jName').value.trim(), phone=$('#jPhone').value.trim().replace(/[^0-9]/g,''), addr=$('#jAddr').value.trim(), father=$('#jFather').value.trim(), city=$('#jCity').value.trim(), idc=$('#jIdCard').value.trim().replace(/\D/g,''), gen=$('#jGender').value, edu=$('#jEdu').value.trim(), exp=$('#jExp').value.trim();
   ['jfName','jfPhone','jfAddr','jfFather','jfCity','jfId','jfGender','jfEdu','jfExp'].forEach(function(id){ var el=document.getElementById(id); if(el)el.classList.remove('invalid'); });
   var bad=false;
   if(!name){ document.getElementById('jfName').classList.add('invalid'); bad=true; }
@@ -3386,7 +3420,7 @@ function submitJobApply(){
   if(!addr){ document.getElementById('jfAddr').classList.add('invalid'); bad=true; }
   if(!father){ document.getElementById('jfFather').classList.add('invalid'); bad=true; }
   if(!city){ document.getElementById('jfCity').classList.add('invalid'); bad=true; }
-  if(!idc){ document.getElementById('jfId').classList.add('invalid'); bad=true; }
+  if(idc.length!==13){ document.getElementById('jfId').classList.add('invalid'); bad=true; }
   if(!gen){ document.getElementById('jfGender').classList.add('invalid'); bad=true; }
   if(!edu){ document.getElementById('jfEdu').classList.add('invalid'); bad=true; }
   if(!exp){ document.getElementById('jfExp').classList.add('invalid'); bad=true; }
@@ -4239,10 +4273,11 @@ function renderSellPage(){
 function submitSellerApply(){
   var u=currentUser(); if(!u){ toast('\ud83d\udd12','Pehle login karein'); return; }
   var v={shop:$('#sShop').value.trim(),name:$('#sName').value.trim(),phone:$('#sPhone').value.trim().replace(/[^0-9]/g,''),
-         addr:$('#sAddr').value.trim(),cnic:$('#sCnic').value.trim(),bank:$('#sBank').value.trim()};
+         addr:$('#sAddr').value.trim(),cnic:$('#sCnic').value.trim().replace(/\D/g,''),bank:$('#sBank').value.trim()};
   var map={sfShop:v.shop,sfName:v.name,sfPhone:(v.phone.length>=10?v.phone:''),sfAddr:v.addr,sfCnic:v.cnic,sfBank:v.bank};
   var bad=false;
   Object.keys(map).forEach(function(id){ var e=document.getElementById(id); if(!e)return; if(!map[id]){ e.classList.add('invalid'); bad=true; } else e.classList.remove('invalid'); });
+  if(v.cnic.length!==13){ document.getElementById('sfCnic').classList.add('invalid'); bad=true; }
   if(bad){ toast('\u26a0\ufe0f','Saari fields zaroori hain'); return; }
   var rec={id:u.email,uid:u.uid||'',shop:v.shop,name:v.name,phone:v.phone,address:v.addr,cnic:v.cnic,bank:v.bank,
            status:'pending',commission:null,read:false,
@@ -4890,6 +4925,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63d1bf34817909f',t:'MTc5NjI0MzYzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63d1bf34817909f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63d64fb6d4ef431',t:'MTc5NjI0NjYyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63d64fb6d4ef431',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

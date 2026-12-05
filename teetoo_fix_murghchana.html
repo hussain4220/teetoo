@@ -43,5 +43,61 @@ btn.onclick=function(){
   });
   Promise.all(t).then(function(){ log('\nMukammal — site refresh karein.','ok'); btn.textContent='Dubara chalayein'; btn.disabled=false; });
 };
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6555ba9ec7d5889',t:'MTc5NjQ5NzkwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6555ba9ec7d5889',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body></html>
+</script>
+<!-- ==== loader login (agar site par login nahi) ==== -->
+<script>
+(function(){
+  function build(){
+    if(document.getElementById('ldLogin')) return;
+    var who=document.getElementById('who');
+    if(!who) return;
+    var box=document.createElement('div');
+    box.className='box'; box.id='ldLogin';
+    box.innerHTML='<b>Agar “Koi login nahi” aa raha ho to yahan admin se login karein:</b>'
+      +'<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
+      +'<input id="ldEmail" type="email" placeholder="admin email" style="flex:1;min-width:200px;padding:11px;border:1px solid #dde3e0;border-radius:9px;font-size:14px">'
+      +'<input id="ldPass" type="password" placeholder="password" style="flex:1;min-width:150px;padding:11px;border:1px solid #dde3e0;border-radius:9px;font-size:14px">'
+      +'<button id="ldBtn" style="width:auto;margin:0;padding:11px 18px;font-size:14px">Login</button></div>'
+      +'<div id="ldMsg" style="font-size:12.5px;margin-top:8px;color:#b91c1c"></div>';
+    who.parentNode.insertBefore(box, who.nextSibling);
+    var btn=document.getElementById('ldBtn');
+    btn.onclick=function(){
+      var e=(document.getElementById('ldEmail').value||'').trim();
+      var p=document.getElementById('ldPass').value||'';
+      var m=document.getElementById('ldMsg');
+      if(!e||!p){ m.textContent='Email aur password likhein.'; return; }
+      btn.disabled=true; btn.textContent='…'; m.textContent='';
+      firebase.auth().signInWithEmailAndPassword(e,p).then(function(){
+        m.style.color='#15803d'; m.textContent='✅ Login ho gaya — ab neeche wala button dabayein.';
+        btn.disabled=false; btn.textContent='Login';
+      }).catch(function(err){
+        m.style.color='#b91c1c';
+        var c=err&&err.code||'';
+        m.textContent = c==='auth/wrong-password'||c==='auth/invalid-credential' ? 'Password ghalat hai.'
+          : c==='auth/user-not-found' ? 'Ye email registered nahi.'
+          : c==='auth/too-many-requests' ? 'Bohat koshishein — thori der baad try karein.'
+          : ('Login nahi hua: '+c);
+        btn.disabled=false; btn.textContent='Login';
+      });
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+  /* login hone par upload button khol dein */
+  try{
+    firebase.auth().onAuthStateChanged(function(u){
+      var go=document.getElementById('go'), who=document.getElementById('who');
+      if(u && go){ go.disabled=false; }
+      if(u && who && String(u.email)!==ADMIN_EMAIL){
+        who.innerHTML='<span class="bad">⚠️ Logged in:</span> '+u.email+' — admin ('+ADMIN_EMAIL+') se login karein.';
+      }
+      if(u && who && String(u.email)===ADMIN_EMAIL){
+        who.innerHTML='<span class="ok">✅ Admin logged in:</span> '+u.email;
+      }
+    });
+  }catch(e){}
+})();
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65579820be0088d',t:'MTc5NjQ5OTEyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65579820be0088d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

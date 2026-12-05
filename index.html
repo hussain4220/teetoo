@@ -89,6 +89,25 @@
   .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
     transition:.2s;display:flex;flex-direction:column;position:relative}
   .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  /* --- flicker / jhatka fixes --- */
+  /* ---- category sections ---- */
+  .cat-sec{margin:0 0 22px}
+  .cat-sec-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .cat-sec-head h2{font-size:17px;font-weight:800;color:var(--ink);margin:0}
+  .cat-sec-count{font-size:12px;color:var(--muted);font-weight:600}
+  .cat-sec-more{margin-left:auto;background:#fff;border:1px solid var(--green-light);color:var(--green-dark);font-weight:800;font-size:12px;border-radius:9px;padding:6px 11px;cursor:pointer}
+  .cat-sec-more:hover{background:var(--green-soft)}
+  .cat-sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:13px}
+  @media(max-width:768px){ .cat-sec-grid{grid-template-columns:repeat(2,1fr);gap:11px} .cat-sec-head h2{font-size:15px} }
+  .card-img{contain:layout paint;background:#f4f7f5}
+  .card-img .pimg{width:100%;height:100%;object-fit:cover;border-radius:10px;opacity:0;transition:opacity .25s ease;animation:pimgIn .3s ease forwards}
+  @keyframes pimgIn{to{opacity:1}}
+  .grid{min-height:220px}
+  .qty-inline{min-height:38px}
+  html{scroll-behavior:auto}
+  body{overflow-y:scroll}
+  .catbar-inner{will-change:transform}
+  .slides img{will-change:auto}
   .card-img{height:160px;display:grid;place-items:center;position:relative;padding:10px;overflow:hidden}
   .card-img .emoji{font-size:58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
   .tag{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:10.5px;
@@ -368,6 +387,10 @@
     .head-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px;row-gap:6px;flex:1 1 auto;min-width:0}
     .head-actions::-webkit-scrollbar{display:none}
     .h-btn{white-space:nowrap;flex-shrink:0}
+    .h-btn>span:not(.count):not(.mcount){display:none}
+    #hdrLogout .h-btn>span{display:none}
+    #hdrLogout{padding:9px 11px}
+    #sellBtnTop{padding:9px 11px}
     .head-sub{display:none}
     .catbar{top:69px;position:static}
     main{padding:14px 13px 100px}
@@ -379,7 +402,7 @@
     .hero-emojis{opacity:.55}
     .botnav{display:block}
     .drawer{width:100%;max-width:100%}
-    .carousel{height:200px}
+    .carousel{height:150px}
     .modal{padding:0;align-items:flex-start;grid-template-columns:minmax(0,1fr)}
     .modal-card{width:100% !important;max-width:100% !important;border-radius:0;height:calc(var(--vh,1vh)*100);max-height:calc(var(--vh,1vh)*100);min-height:0}
     .modal-head{padding:18px 50px 6px 18px}
@@ -391,7 +414,18 @@
     .acct-stats{padding:14px 16px 4px}
     .admin-panel{padding:12px}
   }
-  .carousel{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-lg);height:400px}
+  .carousel{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-lg);height:190px}  .carousel .slide img{object-fit:cover !important}  .carousel .carr{width:34px;height:34px;font-size:20px}
+  .prof-wrap{display:flex;align-items:center;gap:14px;padding:22px 20px 18px}
+  .prof-av{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none;border:2px solid rgba(255,255,255,.5)}
+  .prof-name{font-size:19px;font-weight:800;line-height:1.2}
+  .prof-sub{font-size:12.5px;opacity:.92;margin-top:3px}
+  .prof-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 16px 12px}
+  .prof-card h5{margin:0 0 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .quick-row{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+  .quick-btn{flex:1 1 46%;display:flex;align-items:center;gap:8px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+  .quick-btn.red{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+  @media(max-width:768px){.carousel{height:150px}}
+
   .slides{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
   .slide{min-width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:26px 34px;color:#fff;position:relative;overflow:hidden}
   .slide .st{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.95;margin-bottom:6px}
@@ -502,7 +536,7 @@
       <input id="searchInput" type="text" placeholder="Search for milk, bread, fruits…" oninput="onSearch(this.value)" autocomplete="off" />
     </div>
     <div class="head-actions">
-      <button class="h-btn sell-btn" onclick="openSellPage()" title="Sell on TeeToo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 13h6"/></svg><span>Sell on TeeToo</span></button>
+      <button id="sellBtnTop" class="h-btn sell-btn" onclick="openSellPage()" title="Sell on TeeToo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 13h6"/></svg><span>Sell on TeeToo</span></button>
       <button id="myShopBtn" class="h-btn" style="display:none;position:relative;background:#faf5ff;color:#6b21a8;font-weight:800;border:1px solid #e9d5ff" onclick="openMyShop()" title="My Shop"><span style="font-size:15px">🏪</span><span>My Shop</span><span class="mcount" id="shopNewCount" style="display:none">0</span></button>
       <button id="jobBtn" class="h-btn" style="position:relative;background:#fff;color:var(--green-dark);font-weight:700" onclick="openJobApply()" title="Apply for Job"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg><span id="jobBtnLabel">Job</span><span class="mcount" id="jobCount" style="display:none">0</span></button>
       <button id="myOrdersBtn" class="h-btn" style="display:none;position:relative;background:#eff6ff;color:#1d4ed8;font-weight:800;border:1px solid #bfdbfe" onclick="openMyOrders()" title="My Orders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.4 11H4.4z"/><path d="M8 6a4 4 0 0 1 8 0"/></svg><span>My Orders</span><span class="mcount" id="myOrdCount" style="display:none">0</span></button>
@@ -513,6 +547,9 @@
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
         <span id="acctLabel" class="head-txt-hide">Login</span>
         <span class="mcount" id="sellNewCount" style="display:none">0</span>
+      </button>
+      <button id="hdrLogout" class="h-btn" style="display:none;background:#dc2626;color:#fff;border:1px solid #dc2626;font-weight:800" onclick="logout()" title="Log Out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Logout</span>
       </button>
       <button class="h-btn cart-badge" onclick="openCart()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
@@ -535,7 +572,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#74001111001b1b34001111001b1b4d5a171b19">&#128231; <span class="__cf_email__" data-cfemail="52263737263d3d12263737263d3d6b7c313d3f">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#deaabbbbaab1b19eaabbbbaab1b1e7f0bdb1b3">&#128231; <span class="__cf_email__" data-cfemail="e6928383928989a6928383928989dfc885898b">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1128,7 +1165,7 @@ const CURRENCY='Rs', DELIVERY_FEE=99, FREE_OVER=2000, ADMIN_EMAIL='teetoo@teetoo
 const DEFAULT_CATEGORIES=[
   {id:'all',name:'All',ic:'🛒'},{id:'fruits',name:'Fruits & Veg',ic:'🥦'},{id:'dairy',name:'Dairy & Eggs',ic:'🥛'},
   {id:'bakery',name:'Bakery',ic:'🍞'},{id:'meat',name:'Meat & Fish',ic:'🍗'},{id:'beverages',name:'Beverages',ic:'🧃'},
-  {id:'snacks',name:'Snacks',ic:'🍿'},{id:'staples',name:'Rice & Pasta',ic:'🍚'},{id:'household',name:'Household',ic:'🧻'},
+  {id:'masala',name:'Masala & Spices',ic:'🌶️'}, {id:'snacks',name:'Snacks',ic:'🍿'},{id:'staples',name:'Rice & Pasta',ic:'🍚'},{id:'household',name:'Household',ic:'🧻'},
   {id:'care',name:'Personal Care',ic:'🧴'}
 ];
 const CAT_BG={
@@ -1139,6 +1176,7 @@ const CAT_BG={
   care:'linear-gradient(135deg,#fce7f3,#fbcfe8)'
 };
 const DEFAULT_PRODUCTS=[];   /* site khali shuru hoti hai — apni products khud daalein */
+
 var _DEMO_PRODUCTS=[
   {id:1,name:'Fresh Bananas',cat:'fruits',emoji:'🍌',price:120,old:150,unit:'1 dozen',rating:4.7,tag:'Fresh'},
   {id:2,name:'Red Apples',cat:'fruits',emoji:'🍎',price:260,old:300,unit:'1 kg',rating:4.6},
@@ -1274,13 +1312,60 @@ function filtered(){
   else if(sv==='rt')list.sort((a,b)=>(b.rating||0)-(a.rating||0));
   return list;
 }
+/* -------- home page: har category ka apna section (masala aik jagah, grocery apni jagah) -------- */
+var SEC_ORDER=['masala','fruits','dairy','bakery','meat','beverages','snacks','staples','household','care'];
+function renderCategorySections(){
+  var gridEl=document.getElementById('grid'); if(!gridEl) return false;
+  var wrap=document.getElementById('catSections');
+  if(!wrap){
+    wrap=document.createElement('div'); wrap.id='catSections';
+    gridEl.parentNode.insertBefore(wrap,gridEl);
+  }
+  var groups={};
+  catalog.forEach(function(p){ var c=p.cat||'other'; (groups[c]=groups[c]||[]).push(p); });
+  var cats=CATEGORIES.filter(function(c){ return c.id!=='all'; });
+  cats.sort(function(a,b){ var ia=SEC_ORDER.indexOf(a.id), ib=SEC_ORDER.indexOf(b.id);
+    if(ia<0) ia=99; if(ib<0) ib=99; if(ia!==ib) return ia-ib; return 0; });
+  var html='';
+  cats.forEach(function(c){
+    var items=groups[c.id]||[];
+    if(!items.length) return;
+    items.sort(function(a,b){ return (Number(a.id)||0)-(Number(b.id)||0); });
+    html+='<div class="cat-sec" id="sec-'+c.id+'">'
+      + '<div class="cat-sec-head"><h2>'+(c.ic||'🛒')+' '+esc(c.name)+'</h2>'
+      + '<span class="cat-sec-count">'+items.length+' items</span>'
+      + '<button class="cat-sec-more" onclick="setCat(\''+c.id+'\')">View all ›</button></div>'
+      + '<div class="cat-sec-grid">'+items.map(function(p){ return productCardHtml(p); }).join('')+'</div>'
+      + '</div>';
+  });
+  // baqi koi category jis ka naam CATEGORIES mein nahi
+  Object.keys(groups).forEach(function(cid){
+    if(cats.some(function(c){return c.id===cid;})) return;
+    var items=groups[cid];
+    html+='<div class="cat-sec"><div class="cat-sec-head"><h2>🛒 '+esc(cid)+'</h2><span class="cat-sec-count">'+items.length+' items</span></div>'
+      + '<div class="cat-sec-grid">'+items.map(function(p){ return productCardHtml(p); }).join('')+'</div></div>';
+  });
+  wrap.innerHTML=html || '<div class="empty" style="grid-column:1/-1"><div class="big">🛒</div><h3>Abhi koi product nahi</h3><p>Admin panel se products add karein.</p></div>';
+  wrap.style.display='block';
+  gridEl.style.display='none';
+  return true;
+}
+function productCardHtml(p){ return CardBuild(p); }
 function renderGrid(){
+  var home=(typeof query==='undefined'||!query) && (activeCat==='all');
+  if(home && typeof catalog!=='undefined' && catalog && catalog.length){
+    if(renderCategorySections()){ $('#secTitle').textContent='All Products'; $('#secCount').textContent=catalog.length+' items'; return; }
+  }
+  var wrapEl=document.getElementById('catSections'); if(wrapEl) wrapEl.style.display='none';
+  var gridEl2=document.getElementById('grid'); if(gridEl2) gridEl2.style.display='';
   const list=filtered();
   const catName=activeCat==='all'?'All Products':activeCat==='wishlist'?'My Wishlist':(CATEGORIES.find(c=>c.id===activeCat)||{name:'Products'}).name;
   $('#secTitle').textContent=query?`Results for “${query}”`:catName;
   $('#secCount').textContent=list.length+(list.length===1?' item':' items');
   if(!list.length){ $('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><h3>No products found</h3><p>Try a different search or category.</p></div>`; return; }
-  $('#grid').innerHTML=list.map(p=>{
+  $('#grid').innerHTML=list.map(function(p){ return CardBuild(p); }).join('');
+}
+function CardBuild(p){
     const off=p.old?Math.round((1-p.price/p.old)*100):0;
     const manageProduct=typeof canManage==='function'&&canManage(p);
     const adminTools=manageProduct?`<div class="admin-product-tools" aria-label="Product management"><button type="button" title="Edit product" aria-label="Edit ${esc(p.name)}" onclick="event.stopPropagation();openEditProduct(${p.id})">✏️</button><button type="button" class="apt-del" title="Delete product" aria-label="Delete ${esc(p.name)}" onclick="event.stopPropagation();deleteProduct(${p.id})">🗑</button></div>`:'';
@@ -1292,12 +1377,13 @@ function renderGrid(){
       ?`<div class="qty-mini"><button onclick="changeQty(${p.id},-1)" title="Kam karein">−</button><span>${qty}</span><button onclick="changeQty(${p.id},1)" title="Aur daalein">+</button></div>`
       :`<button class="add btn-cart" onclick="changeQty(${p.id},1)" title="Cart mein daalein">\ud83d\uded2</button>`)+`</div>`;
     const lowTag=(!oos&&hasStock(p)&&p.stock<=lowStockLimit())?`<span style="position:absolute;bottom:8px;left:8px;z-index:2;background:#fef3c7;color:#92600a;font-size:10px;font-weight:800;padding:3px 8px;border-radius:7px">Sirf ${p.stock} bache</span>`:'';
-    return `<div class="card">${adminTools}<div class="card-img" style="background:${CAT_BG[p.cat]||'#eef2f0'}"><button class="wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" title="Wishlist">${wishlist.includes(p.id)?'❤️':'🤍'}</button>${p.img?`<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy" data-id="${p.id}" onerror="imgFallback(this)" onclick="openProductView(${p.id})" style="cursor:pointer">`:''}<span class="emoji" style="display:${p.img?'none':'grid'};cursor:pointer" onclick="openProductView(${p.id})">${emojiOf(p)}</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}${off>0?`<span class="off">-${off}%</span>`:''}${lowTag}${oos?`<div style="position:absolute;inset:0;background:rgba(255,255,255,.66);display:grid;place-items:center;font-weight:800;font-size:13px;color:#64748b;letter-spacing:.5px;pointer-events:none">OUT OF STOCK</div>`:''}</div>
+    return `<div class="card">${adminTools}<div class="card-img" style="background:${CAT_BG[p.cat]||'#eef2f0'}"><button class="wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" title="Wishlist">${wishlist.includes(p.id)?'❤️':'🤍'}</button>${p.img?`<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" data-id="${p.id}" onerror="imgFallback(this)" onclick="openProductView(${p.id})" style="cursor:pointer">`:''}<span class="emoji" style="display:${p.img?'none':'grid'};cursor:pointer" onclick="openProductView(${p.id})">${emojiOf(p)}</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}${off>0?`<span class="off">-${off}%</span>`:''}${lowTag}${oos?`<div style="position:absolute;inset:0;background:rgba(255,255,255,.66);display:grid;place-items:center;font-weight:800;font-size:13px;color:#64748b;letter-spacing:.5px;pointer-events:none">OUT OF STOCK</div>`:''}</div>
       <div class="card-body"><span class="rate">⭐ ${(p.rating||4.5).toFixed(1)}</span><h3 onclick="openProductView(${p.id})" style="cursor:pointer">${p.name}</h3><div class="unit">${p.unit||''}</div>
       ${p.sellerId?`<div style="display:inline-flex;align-items:center;gap:4px;background:#faf5ff;border:1px solid #e9d5ff;border-radius:7px;padding:2px 7px;margin:-4px 0 8px;font-size:10px;font-weight:700;color:#6b21a8;max-width:100%;overflow:hidden"><span style="font-size:11px">🏪</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Sold by ${esc(p.sellerName||sellerName(p.sellerId)||'Seller')}</span></div>`:''}
       <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>${ctrl}</div></div>`;
-  }).join('');
+
 }
+
 
 function onSearch(v){ query=v.trim().toLowerCase(); renderGrid(); }
 function focusSearch(){ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>$('#searchInput').focus(),300); }
@@ -1576,7 +1662,11 @@ function submitAuth(){
 
 function finishAuth(){ startCartSync(); updateAcctLabel(); closeModal('authModal'); if(typeof fbUserSync==='function') setTimeout(fbUserSync,300); if(typeof fbSellerSync==='function') setTimeout(fbSellerSync,1000); if(pendingCheckout){ pendingCheckout=false; startCheckout(); } }
 function logout(){ if(typeof fbUserSyncStop==='function') fbUserSyncStop(); stopCartSync(); _selSeen=null; LS.set('tt_sellerseen',null); session=null; LS.set('tt_session',null); if(window.fbAuth){ try{window.fbAuth.signOut();}catch(e){} } updateAcctLabel(); closeModal('acctModal'); toast('👋','Logged out successfully'); }
-function updateAcctLabel(){ const u=currentUser(); $('#acctLabel').textContent=u?(isAdmin()?'Admin':u.name.split(' ')[0]):'Login'; const ea=document.getElementById('editAds'); if(ea)ea.style.display=isAdmin()?'block':'none'; const bb=document.getElementById('billBtn'); if(bb)bb.style.display='none'; const mb=document.getElementById('msgsBtn'); if(mb)mb.style.display='none'; var ob=document.getElementById('ordersBtn'); if(ob)ob.style.display='none'; var sb=document.getElementById('salesBtn'); if(sb)sb.style.display='none'; var pb=document.getElementById('purchaseBtn'); if(pb)pb.style.display='none'; var sb2=document.getElementById('sellersBtn'); if(sb2)sb2.style.display='none'; var jb=document.getElementById('jobBtn'); if(jb){ jb.style.display=isAdmin()?'none':'flex'; jb.title=isAdmin()?'Employees':'Apply for Job'; } var jbl=document.getElementById('jobBtnLabel'); if(jbl) jbl.textContent=isAdmin()?'Employee':'Job'; var njl=document.getElementById('navJobLabel'); if(njl) njl.textContent=isAdmin()?'Employee':'Job'; updateMsgBadge(); if(typeof updateOrdersBadge==='function')updateOrdersBadge(); if(typeof updateJobsBadge==='function')updateJobsBadge(); if(typeof updateSellersBadge==='function')updateSellersBadge(); if(typeof updateSellerBadge==='function')updateSellerBadge(); if(typeof updateShopBtn==='function')updateShopBtn(); if(typeof renderRail==='function')renderRail(); if(typeof applySettings==='function')applySettings(); if(typeof syncMyOrdersUI==='function')syncMyOrdersUI(); }
+function updateAcctLabel(){ const u=currentUser(); $('#acctLabel').textContent=u?(isAdmin()?'Admin':u.name.split(' ')[0]):'Login';
+  var _lob=document.getElementById('hdrLogout'); if(_lob) _lob.style.display=u&&u.email&&u.email!==ADMIN_EMAIL?'flex':'none';
+  var _jb=document.getElementById('jobBtn'); if(_jb) _jb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
+  var _sb=document.getElementById('sellBtnTop'); if(_sb) _sb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
+ const ea=document.getElementById('editAds'); if(ea)ea.style.display=isAdmin()?'block':'none'; const bb=document.getElementById('billBtn'); if(bb)bb.style.display='none'; const mb=document.getElementById('msgsBtn'); if(mb)mb.style.display='none'; var ob=document.getElementById('ordersBtn'); if(ob)ob.style.display='none'; var sb=document.getElementById('salesBtn'); if(sb)sb.style.display='none'; var pb=document.getElementById('purchaseBtn'); if(pb)pb.style.display='none'; var sb2=document.getElementById('sellersBtn'); if(sb2)sb2.style.display='none'; var jb=document.getElementById('jobBtn'); if(jb){ jb.style.display=isAdmin()?'none':'flex'; jb.title=isAdmin()?'Employees':'Apply for Job'; } var jbl=document.getElementById('jobBtnLabel'); if(jbl) jbl.textContent=isAdmin()?'Employee':'Job'; var njl=document.getElementById('navJobLabel'); if(njl) njl.textContent=isAdmin()?'Employee':'Job'; updateMsgBadge(); if(typeof updateOrdersBadge==='function')updateOrdersBadge(); if(typeof updateJobsBadge==='function')updateJobsBadge(); if(typeof updateSellersBadge==='function')updateSellersBadge(); if(typeof updateSellerBadge==='function')updateSellerBadge(); if(typeof updateShopBtn==='function')updateShopBtn(); if(typeof renderRail==='function')renderRail(); if(typeof applySettings==='function')applySettings(); if(typeof syncMyOrdersUI==='function')syncMyOrdersUI(); }
 
 function openAcctPanel(){ renderAcct(); openModal('acctModal'); if(!isAdmin()&&isApprovedSeller()) setTimeout(function(){ markSalesSeen(); },1500); }
 function passwordSettingsSection(u){
@@ -1603,6 +1693,28 @@ function changeAccountPassword(){
     show(c==='auth/wrong-password'||c==='auth/invalid-credential'?'Current password ghalat hai.':c==='auth/weak-password'?'New password kam az kam 6 characters ka rakhein.':'Password update nahi ho saka; dobara login karke try karein.');
   }).finally(function(){if(btn){btn.disabled=false;btn.textContent='🔐 Change Password';}});
 }
+function saveMyProfile(){
+  var u=currentUser(); if(!u){ toast('🔒','Pehle login karein'); return; }
+  var name=(document.getElementById('pfName').value||'').trim();
+  var phone=(document.getElementById('pfPhone').value||'').replace(/[^0-9]/g,'');
+  var addr=(document.getElementById('pfAddr').value||'').trim();
+  var cnic=(document.getElementById('pfCnic').value||'').replace(/[^0-9]/g,'');
+  var m=document.getElementById('pfMsg');
+  function bad(id,on){ var f=document.getElementById(id); if(f) f.classList.toggle('invalid',!!on); }
+  var err='';
+  if(name.length<3) err='Poora naam likhein.';
+  if(phone.length<10) err=err||'Sahi phone number likhein.';
+  if(cnic && cnic.length!==13) err=err||'CNIC 13 digits ka hona chahiye (jaise 3520212345678).';
+  bad('pfFName',name.length<3); bad('pfFPhone',phone.length<10); bad('pfFCnic',!!(cnic && cnic.length!==13));
+  if(m){ m.style.display=err?'block':'none'; m.style.color='#b91c1c'; m.textContent=err; }
+  if(err) return;
+  u.name=name; u.phone=phone; u.address=addr; if(cnic) u.cnic=cnic;
+  upsertLocalUser(u); if(typeof fbSaveUser==='function') fbSaveUser(u);
+  if(window.db){ try{ window.db.collection('users').doc(String(u.email)).set({name:name,phone:phone,address:addr,cnic:(cnic||u.cnic||'')},{merge:true}); }catch(e){} }
+  if(m){ m.style.display='block'; m.style.color='#15803d'; m.textContent='✅ Details save ho gayi.'; }
+  updateAcctLabel(); if(typeof refreshCheckoutFields==='function') refreshCheckoutFields();
+  toast('✅','Profile update ho gayi');
+}
 function renderAcct(){
   const u=currentUser();
   const _fbMine=allOrders.filter(function(o){return o.userEmail===u.email;}); const orders=_fbMine.length?_fbMine:(ordersAll[u.email]||[]).slice().reverse();
@@ -1613,7 +1725,28 @@ function renderAcct(){
     <div class="admin-panel"><button class="admin-add" onclick="closeModal('acctModal');openProductsAdmin()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Inventory kholein (${catalog.length} items)</button>
     <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Add, edit, quantity aur tarteeb — sab wahan</div></div></div>`:'';
   const ordersHtml=orders.length?orders.map(o=>`<div class="order"><div class="order-top"><b>${o.id}</b><span class="st">${o.status}</span></div><div class="items">${o.items.map(i=>`${i.emoji} ${i.name} ×${i.qty}`).join('  ·  ')}</div><div class="ordfoot"><span>${o.date} · ${o.pay}</span><b>${money(o.total)}</b></div></div>`).join(''):`<div class="empty" style="padding:26px"><div class="big">📦</div><h3>No orders yet</h3><p>Your orders will appear here.</p></div>`;
-  $('#acctContent').innerHTML=`<div class="acct-hero"><div class="avatar">${isAdmin()?'🛠️':initials}</div><div><h3>${u.name} ${isAdmin()?'<span class="admin-badge">MASTER</span>':''}</h3><p>${u.email} · <span class="prov">${provLabel}</span></p></div></div>
+  const profCard=isAdmin()?'':`<div class="prof-card"><h5>My details</h5>
+    <div class="field" id="pfFName"><label>Full name</label><input id="pfName" type="text" value="${esc(u.name||'')}" placeholder="e.g. Ali Khan"><div class="err">Required</div></div>
+    <div class="field" id="pfFPhone"><label>Phone number</label><input id="pfPhone" type="tel" value="${esc(u.phone||'')}" placeholder="03xx-xxxxxxx"><div class="err">Valid number likhein</div></div>
+    <div class="field" id="pfFCnic"><label>CNIC number</label><input id="pfCnic" type="tel" inputmode="numeric" maxlength="15" value="${esc(u.cnic||'')}" placeholder="35202-1234567-8"><div class="err">CNIC 13 digits ka hona chahiye</div><div class="hint">Seller apply ya job apply ke liye zaroori hai</div></div>
+    <div class="field"><label>Email</label><input type="email" value="${esc((u.contactEmail||u.email||''))}" disabled style="background:#f6f8f7;color:#6b7280"></div>
+    <div class="field"><label>Delivery address</label><textarea id="pfAddr" rows="2" placeholder="Ghar ka pata, area, city">${esc(u.address||'')}</textarea></div>
+    <div id="pfMsg" style="display:none;font-size:12px;margin:6px 0 8px"></div>
+    <button class="add" style="width:100%;background:var(--green);color:#fff;border-color:var(--green);margin:0" onclick="saveMyProfile()">💾 Save details</button>
+  </div>
+  <div class="quick-row">
+    <button class="quick-btn" onclick="closeModal('acctModal');openMyOrders()">📦 My Orders</button>
+    <button class="quick-btn" onclick="openSellPage()">🏪 Sell on TeeToo</button>
+    <button class="quick-btn" onclick="openJobApply()">💼 Apply for Job</button>
+    <button class="quick-btn" onclick="openHelp()">💬 Help &amp; Support</button>
+    <button class="quick-btn red" onclick="logout()">🚪 Log Out</button>
+  </div>`;
+
+  const heroBlock=isAdmin()
+    ? `<div class="acct-hero"><div class="avatar">🛠️</div><div><h3>${u.name} <span class="admin-badge">MASTER</span></h3><p>${u.email} · <span class="prov">${provLabel}</span></p></div></div>`
+    : `<div class="acct-hero" style="padding:0"><div class="prof-wrap"><div class="prof-av">${initials}</div><div><div class="prof-name">${esc(u.name||'Customer')}</div><div class="prof-sub">${esc((u.phone||u.email||''))} · <span class="prov">${provLabel}</span></div></div></div></div>`;
+
+  $('#acctContent').innerHTML=heroBlock+profCard+`
     <div class="acct-stats"><div class="stat"><b>${orders.length}</b><small>Orders</small></div><div class="stat"><b>${money(spent).replace('Rs ','Rs')}</b><small>${isAdmin()?'Sales':'Spent'}</small></div><div class="stat"><b>${isAdmin()?catalog.length:cartCount()}</b><small>${isAdmin()?'Products':'In Cart'}</small></div></div>
     ${!isAdmin()?passwordSettingsSection(u):''}
     ${adminSection}
@@ -1627,7 +1760,6 @@ function renderAcct(){
       <div style="font-size:12.5px;color:#6b21a8;margin-bottom:10px">${esc(mySeller().shop||'')} — ${mySeller().status==='approved'?'apne products aur sales dekhein':'application zer-e-ghaur hai'}</div>
       <button class="add" style="width:auto;padding:9px 22px;margin:0 auto;background:#7c3aed;color:#fff;border-color:#7c3aed" onclick="closeModal('acctModal');openMyShop()">🏪 My Shop kholein</button>
     </div></div>`:''}
-    ${!isAdmin()?jobApplySection():''}
     ${!isAdmin()?sellerCtaSection():''}
     ${!isAdmin()?referralSection():''}
     ${!isAdmin()?customerChatSection():''}
@@ -1782,6 +1914,8 @@ function openEditProduct(id){
   if(p.img){ $('#apImgPreview').src=p.img; $('#apImgPreviewWrap').style.display='flex'; } else { $('#apImgPreviewWrap').style.display='none'; }
   fillCatOptions(p.cat); apPreview(); $('#apfName').classList.remove('invalid'); $('#apfPrice').classList.remove('invalid'); var _fs=document.getElementById('apfStock'); if(_fs)_fs.classList.remove('invalid'); var _fc=document.getElementById('apfCost'); if(_fc)_fc.classList.remove('invalid'); var _fu=document.getElementById('apfUnit'); if(_fu)_fu.classList.remove('invalid'); openModal('adminModal');
 }
+
+
 function saveProduct(){
   if(!isAdmin() && !isApprovedSeller()){ toast('🔒','Sirf approved seller ya admin product daal sakta hai'); return; }
   const name=$('#apName').value.trim(),price=parseInt($('#apPrice').value,10); let bad=false;
@@ -1948,7 +2082,9 @@ function deleteProduct(id){
 }
 
 function refreshProductViews(){
-  if(typeof renderGrid==='function') renderGrid();
+  /* list badalne par hi dobara render karein — warna mobile par jhatka (flicker) aata hai */
+  var _sig=(typeof catalog!=='undefined'&&catalog?catalog.length:0)+'|'+(typeof activeCat!=='undefined'?activeCat:'')+'|'+(typeof query!=='undefined'?query:'')+'|'+(typeof cart!=='undefined'&&cart?Object.keys(cart).length+'x'+Object.values(cart).reduce(function(a,b){return a+b;},0):'');
+  if(window._pvSig!==_sig){ window._pvSig=_sig; if(typeof renderGrid==='function') renderGrid(); }
   var pm=document.getElementById('productsModal');
   if(pm&&pm.classList.contains('show')&&typeof renderProductsAdmin==='function') renderProductsAdmin();
   var sm=document.getElementById('shopModal');
@@ -1977,8 +2113,8 @@ function fbDeleteProduct(id){ if(window.db){ try{ window.db.collection('products
 function fbInitSync(){ if(!window.db) return;
 var _syncMem={};
 function _syncChanged(k,v){ var s; try{ s=JSON.stringify(v); }catch(e){ return true; } if(_syncMem[k]===s) return false; _syncMem[k]=s; return true; }
-  window.db.collection('products').onSnapshot(function(snap){ if(snap.empty){ /* Server khali = site khali. Purana code yahan localStorage se products wapas Firestore par daal deta tha — isi wajah se delete ki hui products wapas aa jati theen. Ab kabhi wapas nahi daalega. */ catalog=[]; LS.set('tt_products',catalog); if(typeof refreshProductViews==='function') refreshProductViews(); return; } catalog=snap.docs.map(function(d){ return d.data(); }).sort(function(a,b){ var ao=(typeof a.ord==='number'?a.ord:(a.id||0)); var bo=(typeof b.ord==='number'?b.ord:(b.id||0)); return ao-bo; }); if(typeof migrateStock==='function')migrateStock(); LS.set('tt_products',catalog); if(!_syncChanged('products',catalog)) return; if(typeof maybeStockAlert==='function') setTimeout(maybeStockAlert,900); if(typeof refreshProductViews==='function') refreshProductViews(); }, function(err){ console.warn('products sync',err); });
-  window.db.collection('banners').onSnapshot(function(snap){ if(snap.empty){ banners.forEach(function(b){ if(!b.id)b.id='B'+Date.now()+Math.floor(Math.random()*999); fbSaveBanner(b); }); if(typeof renderCarousel==='function')renderCarousel(); return; } banners=snap.docs.map(function(d){return d.data();}).sort(function(a,b){return String(a.id||'')<String(b.id||'')?1:-1;}); var _defH=['UP TO 80% OFF','FREE DELIVERY','END OF MONTH SALE']; banners=banners.filter(function(b){ if(!b.img&&_defH.indexOf(b.h2)>=0){ if(b.id&&typeof fbDeleteBanner==='function')fbDeleteBanner(b.id); return false; } return true; }); LS.set('tt_banners',banners); if(!_syncChanged('banners',banners)) return; if(typeof renderCarousel==='function')renderCarousel(); var _bm=document.getElementById('bannerMgrModal'); if(_bm&&_bm.classList.contains('show')&&typeof renderBannerMgr==='function')renderBannerMgr(); }, function(e){console.warn('banners sync',e);});
+  window.db.collection('products').onSnapshot(function(snap){ if(snap.empty){ /* Server khali = site khali. Purana code yahan localStorage se products wapas Firestore par daal deta tha — isi wajah se delete ki hui products wapas aa jati theen. Ab kabhi wapas nahi daalega. */ catalog=[]; LS.set('tt_products',catalog); if(typeof refreshProductViews==='function') refreshProductViews(); return; } catalog=snap.docs.map(function(d){ return d.data(); }).sort(function(a,b){ var ao=(typeof a.ord==='number'?a.ord:(a.id||0)); var bo=(typeof b.ord==='number'?b.ord:(b.id||0)); if(ao!==bo) return ao-bo; return (Number(a.id)||0)-(Number(b.id)||0); }); if(typeof migrateStock==='function')migrateStock(); LS.set('tt_products',catalog); if(!_syncChanged('products',catalog)) return; if(typeof maybeStockAlert==='function') setTimeout(maybeStockAlert,900); if(typeof refreshProductViews==='function') refreshProductViews(); }, function(err){ console.warn('products sync',err); });
+  window.db.collection('banners').onSnapshot(function(snap){ if(snap.empty){ banners.forEach(function(b){ if(!b.id)b.id='B'+Date.now()+Math.floor(Math.random()*999); fbSaveBanner(b); }); if(typeof renderCarousel==='function')renderCarousel(); return; } banners=snap.docs.map(function(d){return d.data();}).sort(function(a,b){return String(a.id||'')<String(b.id||'')?1:-1;}); var _defH=['UP TO 80% OFF','FREE DELIVERY','END OF MONTH SALE']; banners=banners.filter(function(b){ if(!b.img&&_defH.indexOf(b.h2)>=0){ if(b.id&&typeof fbDeleteBanner==='function')fbDeleteBanner(b.id); return false; } return true; }); LS.set('tt_banners',banners); if(!_syncChanged('banners',banners)) return; cSlide=0; if(typeof renderCarousel==='function')renderCarousel(); var _bm=document.getElementById('bannerMgrModal'); if(_bm&&_bm.classList.contains('show')&&typeof renderBannerMgr==='function')renderBannerMgr(); }, function(e){console.warn('banners sync',e);});
   window.db.collection('settings').doc('presence').onSnapshot(function(d){ if(d.exists){ presence=d.data()||{adminSeen:0}; if(typeof refreshChatPresence==='function') refreshChatPresence(); } }, function(e){console.warn('presence sync',e);});
   window.db.collection('settings').doc('main').onSnapshot(function(d){ if(d.exists){ settings=Object.assign(settings,d.data()); LS.set('tt_settings',settings); if(typeof applyNoSeed==='function')applyNoSeed(); if(typeof applySettings==='function')applySettings(); } }, function(e){console.warn('settings sync',e);});
   window.db.collection('categories').onSnapshot(function(snap){ if(snap.empty){ CATEGORIES.forEach(function(c){ window.db.collection('categories').doc(String(c.id)).set(JSON.parse(JSON.stringify(c))); }); return; } var list=snap.docs.map(function(d){return d.data();}); if(!list.some(function(c){return c.id==='all';})) list.unshift({id:'all',name:'All',ic:'🛒'}); CATEGORIES=list; LS.set('tt_categories',CATEGORIES); if(!_syncChanged('categories',CATEGORIES)) return; if(typeof renderCats==='function')renderCats(); if(typeof renderGrid==='function')renderGrid(); var am=document.getElementById('acctModal'); if(am&&am.classList.contains('show')&&typeof renderAcct==='function') renderAcct(); }, function(err){ console.warn('categories sync',err); });
@@ -2552,7 +2688,7 @@ const EXP_CATS=[['delivery','\ud83d\udef5 Delivery / rider'],['salary','\ud83d\u
 function expCatName(c){ var f=EXP_CATS.find(function(x){return x[0]===c;}); return f?f[1]:'\u2795 Doosra'; }
 const VOUCHERS={'TT50':{off:50,type:'flat',min:500},'SAVE10':{off:10,type:'pct'},'FRESH100':{off:100,type:'flat',min:1000},'GROCERY15':{off:15,type:'pct',min:800}};
 const BANNER_BG=[['Purple + Orange','linear-gradient(120deg,#7e22ce,#c026d3 55%,#f57224)'],['Orange','linear-gradient(120deg,#c2410c,#f57224 60%,#fb923c)'],['Green','linear-gradient(120deg,#15803d,#22c55e 60%,#4ade80)'],['Blue','linear-gradient(120deg,#1e40af,#3b82f6 60%,#60a5fa)'],['Pink','linear-gradient(120deg,#be185d,#ec4899 60%,#f9a8d4)'],['Dark','linear-gradient(120deg,#111827,#374151 60%,#6b7280)']];
-function renderCarousel(){const box=document.getElementById('slides');if(!box)return;var _car=document.getElementById('carousel');if(!banners.length){ if(typeof isAdmin==='function'&&isAdmin()){ if(_car)_car.style.display=''; box.innerHTML='<div class="slide" style="background:#334155;align-items:center;justify-content:center;text-align:center"><div><h2 style="max-width:100%">No banner yet</h2><p style="max-width:100%">Upar right me &quot;✎ Edit ads&quot; se apni photo/banner add karein</p></div></div>'; cCount=1;cSlide=0;box.style.transform='translateX(0%)';renderDots(); } else { if(_car)_car.style.display='none'; } return; } if(_car)_car.style.display='';box.innerHTML=banners.map(function(b){ if(b.img){ return '<div class="slide" style="background:#fff;padding:0"><img src="'+b.img+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div>'; } return '<div class="slide" style="background:'+b.bg+'"><div class="st">'+(b.st||'')+'</div><h2>'+(b.h2||'')+'</h2><p>'+(b.p||'')+'</p>'+(b.badge?'<span class="badge">'+b.badge+'</span>':'')+'<span class="em">'+(b.em||'🛍️')+'</span></div>'; }).join('');cCount=banners.length;if(cSlide>=cCount)cSlide=0;box.style.transform='translateX(-'+(cSlide*100)+'%)';renderDots();}
+function renderCarousel(){const box=document.getElementById('slides');if(!box)return;var _car=document.getElementById('carousel');if(!banners.length){ if(typeof isAdmin==='function'&&isAdmin()){ if(_car)_car.style.display=''; box.innerHTML='<div class="slide" style="background:#334155;align-items:center;justify-content:center;text-align:center"><div><h2 style="max-width:100%">No banner yet</h2><p style="max-width:100%">Upar right me &quot;✎ Edit ads&quot; se apni photo/banner add karein</p></div></div>'; cCount=1;cSlide=0;box.style.transform='translateX(0%)';renderDots(); } else { if(_car)_car.style.display='none'; } return; } if(_car)_car.style.display='';box.innerHTML=banners.map(function(b){ if(b.img){ return '<div class="slide" style="background:#fff;padding:0"><img src="'+b.img+'" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'; } return '<div class="slide" style="background:'+b.bg+'"><div class="st">'+(b.st||'')+'</div><h2>'+(b.h2||'')+'</h2><p>'+(b.p||'')+'</p>'+(b.badge?'<span class="badge">'+b.badge+'</span>':'')+'<span class="em">'+(b.em||'🛍️')+'</span></div>'; }).join('');cCount=banners.length;if(cSlide>=cCount)cSlide=0;box.style.transform='translateX(-'+(cSlide*100)+'%)';renderDots();}
 function bannerSection(){return `<div class="acct-sec"><h4>Manage Banners (Status) <span style="text-transform:none;letter-spacing:0;color:var(--muted)">${banners.length} ads</span></h4><div class="admin-panel" style="background:#fff7f2;border-color:var(--green-light)"><button class="admin-add" onclick="openAddBanner()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Banner</button><div class="plist">${banners.map((b,i)=>`<div class="padmin"><div class="pe" style="background:${b.bg};color:#fff;font-size:18px">${b.em||''}</div><div class="pinfo"><b>${b.h2}</b><small>${b.st}</small></div><button class="pdel" title="Delete" onclick="deleteBanner(${i})" style="color:#ef4444">🗑</button></div>`).join('')}</div></div></div>`;}
 function openBannerMgr(){ renderBannerMgr(); openModal('bannerMgrModal'); }
 function renderBannerMgr(){ var el=document.getElementById('bmgList'); if(!el)return; if(!banners.length){ el.innerHTML='<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px">Koi banner nahi. Upar se photo upload karein.</div>'; return; } el.innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Current banners</div>'+banners.map(function(b,i){ var thumb=b.img?('<img src="'+b.img+'" style="width:58px;height:40px;border-radius:6px;object-fit:cover">'):('<div class="pe" style="background:'+(b.bg||'#ccc')+';color:#fff;font-size:16px;width:58px;height:40px;border-radius:6px;display:grid;place-items:center">'+(b.em||'🛍️')+'</div>'); return '<div class="padmin"><div style="display:flex;align-items:center;gap:10px">'+thumb+'<div class="pinfo"><b>'+(b.img?'Photo banner':(b.h2||''))+'</b><small>'+(b.img?'Uploaded image':(b.st||''))+'</small></div></div><button class="pdel" title="Delete" onclick="deleteBanner('+i+')" style="color:#ef4444">🗑</button></div>'; }).join(''); }
@@ -2560,7 +2696,7 @@ function renderBannerMgr(){ var el=document.getElementById('bmgList'); if(!el)re
    Pehle: 1100px JPEG base64 seedha Firestore doc mein (~200-350 KB per product)
    Ab   : 900px WebP -> Firebase Storage, Firestore mein sirf chhota sa URL
    Storage na ho (ya rules band hon) to purana base64 tarika khud chal jata hai. */
-var IMG_MAX_W=600, IMG_Q=0.68;   /* 900px/0.72 se ghata kar \u2014 photo aadhi se bhi kam wazan ki */
+var IMG_MAX_W=420, IMG_Q=0.55;   /* chhoti + tez: har photo ~25-45 KB */
 var _stgOff=false;   /* Storage abhi on nahi (Blaze plan nahi) -> seedha base64 */
 function _canvasBlob(c,cb){
   var type=(function(){ try{ return c.toDataURL('image/webp',0.7).indexOf('image/webp')===5?'image/webp':'image/jpeg'; }catch(e){ return 'image/jpeg'; } })();
@@ -2582,7 +2718,7 @@ function compressImg(file,cb){
   r.readAsDataURL(file);
 }
 /* Firestore doc 1 MiB se bara nahi ho sakta \u2014 photo ko us se neeche laayen */
-var IMG_MAX_BYTES=620000;
+var IMG_MAX_BYTES=60000;   /* base64 fallback chhoti rakhein */
 function _fitDataUrl(c){
   var q=IMG_Q, d=c.toDataURL('image/jpeg',q), guard=0;
   while(d.length>IMG_MAX_BYTES && guard++<6){
@@ -4354,7 +4490,7 @@ function renderSellPage(){
     return;
   }
   st.innerHTML=''; fw.style.display='';
-  $('#sShop').value=''; $('#sName').value=u.name||''; $('#sPhone').value=u.phone||u.email||''; $('#sAddr').value=u.address||''; $('#sCnic').value=''; $('#sBank').value='';
+  $('#sShop').value=''; $('#sName').value=u.name||''; $('#sPhone').value=u.phone||u.email||''; $('#sAddr').value=u.address||''; $('#sCnic').value=u.cnic||''; $('#sBank').value='';
   ['sfShop','sfName','sfPhone','sfAddr','sfCnic','sfBank'].forEach(function(id){ var e=document.getElementById(id); if(e)e.classList.remove('invalid'); });
 }
 function submitSellerApply(){
@@ -4379,7 +4515,7 @@ let cSlide=0, cCount=3, cTimer;
 function renderDots(){let h='';for(let i=0;i<cCount;i++)h+=`<span class="cdot ${i===cSlide?'on':''}" onclick="goSlide(${i})"></span>`;const d=document.getElementById('cdots');if(d)d.innerHTML=h;}
 function goSlide(i){cSlide=(i+cCount)%cCount;const s=document.getElementById('slides');if(s)s.style.transform='translateX(-'+(cSlide*100)+'%)';renderDots();}
 function moveSlide(d){goSlide(cSlide+d);restartCarousel();}
-function restartCarousel(){clearInterval(cTimer);cTimer=setInterval(()=>goSlide(cSlide+1),3800);}
+function restartCarousel(){clearInterval(cTimer);cTimer=setInterval(function(){ if(document.visibilityState==='hidden') return; goSlide(cSlide+1); },3800);}
 renderCarousel(); restartCarousel();
 renderCats(); renderGrid(); updateCartUI(); updateAcctLabel(); applySettings();
 fbInitSync();
@@ -5012,6 +5148,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a640f50e3e6c92f0',t:'MTc5NjI4Mzk4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a640f50e3e6c92f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6555aabcbae5889',t:'MTc5NjQ5Nzg2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6555aabcbae5889',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

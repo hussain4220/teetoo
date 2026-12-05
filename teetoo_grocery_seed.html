@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEETOO — Grocery Items Loader (38)</title>
+<style>
+ body{font-family:system-ui,'Segoe UI',Arial,sans-serif;margin:0;background:#f6faf8;color:#173b2a}
+ .wrap{max-width:720px;margin:0 auto;padding:18px}
+ h1{font-size:20px;margin:6px 0 4px} p{font-size:14px;line-height:1.5;color:#4a5d54}
+ button{background:#15803d;color:#fff;border:none;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:800;width:100%;margin:10px 0;cursor:pointer}
+ button:disabled{background:#9aa4a0;cursor:default}
+ .box{background:#fff;border:1px solid #dde3e0;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+ #log{background:#0b1f14;color:#c9f7d7;font-family:ui-monospace,monospace;font-size:12px;border-radius:12px;padding:12px;min-height:120px;white-space:pre-wrap}
+ .ok{color:#15803d;font-weight:800}.bad{color:#b91c1c;font-weight:800}
+</style></head><body><div class="wrap">
+ <h1>TEETOO — Grocery Items Loader (38)</h1>
+ <p>Pehle <b>teetoo9.com</b> par admin se login karein, phir yeh page isi browser mein kholein.</p>
+ <div class="box" id="who">Login check ho raha hai…</div>
+ <button id="go" disabled>⬆️ 38 grocery items upload karein</button>
+ <div class="box"><b>Upload hoga:</b> sabzi, phal, dairy, bakery, meat, beverages, snacks, staples, household, personal care —
+  38 items, emoji ke saath (photo baad mein “Inventory → ✏️ Edit → Upload Photo” se laga sakte hain).
+  Price = real price − Rs 20, old price bhi save hoga.</div>
+ <div id="log"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script>
+const ADMIN_EMAIL='teetoo@teetoo9.com';
+const CAT_NAMES={"fruits": "Fruits & Veg", "dairy": "Dairy & Eggs", "bakery": "Bakery", "meat": "Meat & Fish", "beverages": "Beverages", "snacks": "Snacks", "staples": "Rice & Pasta", "household": "Household", "care": "Personal Care", "masala": "Masala & Spices"}
+const CAT_ICONS={"fruits": "\ud83e\udd66", "dairy": "\ud83e\udd5b", "bakery": "\ud83c\udf5e", "meat": "\ud83c\udf57", "beverages": "\ud83e\uddc3", "snacks": "\ud83c\udf7f", "staples": "\ud83c\udf5a", "household": "\ud83e\uddfb", "care": "\ud83e\uddf4", "masala": "\ud83c\udf36\ufe0f"}
+const SEED_GROCERY=[
+  {id:39,name:"Banana (TeeToo)",cat:'fruits',emoji:'🍌',price:160,old:180,unit:'1 dozen',rating:4.6,stock:60,cost:135},
+  {id:40,name:"Red Apple (TeeToo)",cat:'fruits',emoji:'🍎',price:240,old:260,unit:'1 kg',rating:4.6,stock:60,cost:195},
+  {id:41,name:"Tomato (TeeToo)",cat:'fruits',emoji:'🍅',price:70,old:90,unit:'1 kg',rating:4.6,stock:60,cost:68},
+  {id:42,name:"Onion (TeeToo)",cat:'fruits',emoji:'🧅',price:50,old:70,unit:'1 kg',rating:4.6,stock:60,cost:52},
+  {id:43,name:"Potato (TeeToo)",cat:'fruits',emoji:'🥔',price:60,old:80,unit:'1 kg',rating:4.6,stock:60,cost:60},
+  {id:44,name:"Lemon (TeeToo)",cat:'fruits',emoji:'🍋',price:40,old:60,unit:'250 g',rating:4.6,stock:60,cost:45},
+  {id:45,name:"Mango (TeeToo)",cat:'fruits',emoji:'🥭',price:230,old:250,unit:'1 kg',rating:4.6,stock:60,cost:188},
+  {id:46,name:"Fresh Milk (TeeToo)",cat:'dairy',emoji:'🥛',price:240,old:260,unit:'1 litre',rating:4.6,stock:60,cost:195},
+  {id:47,name:"Farm Eggs (TeeToo)",cat:'dairy',emoji:'🥚',price:320,old:340,unit:'1 dozen',rating:4.6,stock:60,cost:255},
+  {id:48,name:"Yogurt / Dahi (TeeToo)",cat:'dairy',emoji:'🥣',price:240,old:260,unit:'1 kg',rating:4.6,stock:60,cost:195},
+  {id:49,name:"Butter (TeeToo)",cat:'dairy',emoji:'🧈',price:460,old:480,unit:'200 g',rating:4.6,stock:60,cost:360},
+  {id:50,name:"Cheddar Cheese (TeeToo)",cat:'dairy',emoji:'🧀',price:530,old:550,unit:'200 g',rating:4.6,stock:60,cost:412},
+  {id:51,name:"White Bread (TeeToo)",cat:'bakery',emoji:'🍞',price:160,old:180,unit:'Large',rating:4.6,stock:60,cost:135},
+  {id:52,name:"Brown Bread (TeeToo)",cat:'bakery',emoji:'🍞',price:180,old:200,unit:'Large',rating:4.6,stock:60,cost:150},
+  {id:53,name:"Rusk / Toast (TeeToo)",cat:'bakery',emoji:'🥖',price:160,old:180,unit:'250 g',rating:4.6,stock:60,cost:135},
+  {id:54,name:"Burger Bun (TeeToo)",cat:'bakery',emoji:'🥯',price:100,old:120,unit:'6 pcs',rating:4.6,stock:60,cost:90},
+  {id:55,name:"Chicken (TeeToo)",cat:'meat',emoji:'🍗',price:630,old:650,unit:'1 kg',rating:4.6,stock:60,cost:488},
+  {id:56,name:"Beef (TeeToo)",cat:'meat',emoji:'🥩',price:1580,old:1600,unit:'1 kg',rating:4.6,stock:60,cost:1200},
+  {id:57,name:"Mutton (TeeToo)",cat:'meat',emoji:'🍖',price:2380,old:2400,unit:'1 kg',rating:4.6,stock:60,cost:1800},
+  {id:58,name:"Fish (TeeToo)",cat:'meat',emoji:'🐟',price:880,old:900,unit:'1 kg',rating:4.6,stock:60,cost:675},
+  {id:59,name:"Mineral Water (TeeToo)",cat:'beverages',emoji:'💧',price:60,old:80,unit:'1.5 litre',rating:4.6,stock:60,cost:60},
+  {id:60,name:"Soft Drink (Teetoo Cola)",cat:'beverages',emoji:'🥤',price:200,old:220,unit:'1.5 litre',rating:4.6,stock:60,cost:165},
+  {id:61,name:"Mango Juice (TeeToo)",cat:'beverages',emoji:'🧃',price:260,old:280,unit:'1 litre',rating:4.6,stock:60,cost:210},
+  {id:62,name:"Tea (TeeToo)",cat:'beverages',emoji:'🍵',price:1180,old:1200,unit:'500 g',rating:4.6,stock:60,cost:900},
+  {id:63,name:"Biscuits (TeeToo)",cat:'snacks',emoji:'🍪',price:130,old:150,unit:'Family pack',rating:4.6,stock:60,cost:112},
+  {id:64,name:"Potato Chips (TeeToo)",cat:'snacks',emoji:'🍟',price:80,old:100,unit:'Small pack',rating:4.6,stock:60,cost:75},
+  {id:65,name:"Chocolate (TeeToo)",cat:'snacks',emoji:'🍫',price:180,old:200,unit:'Bar',rating:4.6,stock:60,cost:150},
+  {id:66,name:"Sugar (TeeToo)",cat:'staples',emoji:'🍬',price:160,old:180,unit:'1 kg',rating:4.6,stock:60,cost:135},
+  {id:67,name:"Salt (TeeToo)",cat:'masala',emoji:'🧂',price:40,old:60,unit:'800 g',rating:4.6,stock:60,cost:45},
+  {id:68,name:"Atta / Flour (TeeToo)",cat:'staples',emoji:'🌾',price:1430,old:1450,unit:'10 kg',rating:4.6,stock:60,cost:1088},
+  {id:69,name:"Cooking Oil (TeeToo)",cat:'staples',emoji:'🛢️',price:2880,old:2900,unit:'5 litre',rating:4.6,stock:60,cost:2175},
+  {id:70,name:"Ghee (TeeToo)",cat:'staples',emoji:'🫙',price:2580,old:2600,unit:'1 kg',rating:4.6,stock:60,cost:1950},
+  {id:71,name:"TeeToo Basmati Rice 5 kg",cat:'staples',emoji:'🍚',price:2080,old:2100,unit:'5 kg',rating:4.6,stock:60,cost:1575},
+  {id:72,name:"Washing Powder (TeeToo)",cat:'household',emoji:'🧺',price:680,old:700,unit:'1 kg',rating:4.6,stock:60,cost:525},
+  {id:73,name:"Bath Soap (TeeToo)",cat:'care',emoji:'🧼',price:130,old:150,unit:'1 pc',rating:4.6,stock:60,cost:112},
+  {id:74,name:"Shampoo (TeeToo)",cat:'care',emoji:'🧴',price:680,old:700,unit:'400 ml',rating:4.6,stock:60,cost:525},
+  {id:75,name:"Toothpaste (TeeToo)",cat:'care',emoji:'🪥',price:330,old:350,unit:'150 g',rating:4.6,stock:60,cost:262},
+  {id:76,name:"Hand Wash (TeeToo)",cat:'care',emoji:'🧼',price:330,old:350,unit:'250 ml',rating:4.6,stock:60,cost:262}
+];
+try{ if(!firebase.apps.length){ firebase.initializeApp({apiKey:"AIzaSyAKQ9jxx707Uq9uiU3YbCpVR6YP-vqfano",authDomain:"teetoo-61aeb.firebaseapp.com",projectId:"teetoo-61aeb",storageBucket:"teetoo-61aeb.firebasestorage.app",messagingSenderId:"823453128850",appId:"1:823453128850:web:ca691f2f24dcca1b2dae4b"}); } }catch(e){}
+const db=firebase.firestore();
+const logEl=document.getElementById('log');
+function log(t,c){ logEl.innerHTML += (c?'<span class="'+c+'">'+t+'</span>':t)+'\n'; logEl.scrollTop=logEl.scrollHeight; }
+var btn=document.getElementById('go'), who=document.getElementById('who');
+firebase.auth().onAuthStateChanged(function(u){
+  if(u && String(u.email)===ADMIN_EMAIL){ who.innerHTML='<span class="ok">✅ Admin logged in:</span> '+u.email; btn.disabled=false; }
+  else if(u){ who.innerHTML='<span class="bad">⚠️ Logged in:</span> '+u.email+' — admin ('+ADMIN_EMAIL+') se login karein.'; btn.disabled=true; }
+  else { who.innerHTML='<span class="bad">⚠️ Koi login nahi.</span> Pehle teetoo9.com par admin se login karein.'; btn.disabled=true; }
+});
+btn.onclick=function(){
+  btn.disabled=true; btn.textContent='Upload ho raha hai…';
+  var done=0, fail=0, tasks=[];
+  Object.keys(CAT_NAMES).forEach(function(cid){
+    tasks.push(db.collection('categories').doc(cid).set({id:cid,name:CAT_NAMES[cid],ic:CAT_ICONS[cid]})
+      .then(function(){ log('✅ category: '+CAT_NAMES[cid]); })
+      .catch(function(e){ fail++; log('❌ category '+cid+': '+e.code,'bad'); }));
+  });
+  SEED_GROCERY.forEach(function(p){
+    tasks.push(db.collection('products').doc(String(p.id)).set(p)
+      .then(function(){ done++; log('✅ '+p.id+'  '+p.name+'  Rs '+p.price); })
+      .catch(function(e){ fail++; log('❌ '+p.id+'  '+p.name+'  → '+e.code,'bad'); }));
+  });
+  Promise.all(tasks).then(function(){
+    log('\n—— Mukammal ——','ok'); log('Upload: '+done+' / '+SEED_GROCERY.length);
+    if(fail) log('Fail: '+fail,'bad'); else log('Ab site refresh karein — har category apne section mein nazar aayegi.','ok');
+    btn.textContent='Dubara chalayein (safe hai)'; btn.disabled=false;
+  });
+};
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6555b363dbc5889',t:'MTc5NjQ5Nzg4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6555b363dbc5889',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

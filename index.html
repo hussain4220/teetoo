@@ -261,6 +261,8 @@
   .order .ordfoot b{color:var(--green-dark)}
   .logout{width:100%;background:#fef2f2;color:#dc2626;font-weight:700;font-size:14px;padding:13px;border-radius:12px;margin-top:6px;transition:.16s}
   .logout:hover{background:#fee2e2}
+  .logout{color:#dc2626}
+  .acct-sec .logout{color:#fff}
 
   .admin-panel{background:#fffdf5;border:1px solid #fde68a;border-radius:15px;padding:15px;margin-bottom:6px}
   .admin-add{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);
@@ -584,7 +586,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#50243535243f3f10243535243f3f697e333f3d">&#128231; <span class="__cf_email__" data-cfemail="3e4a5b5b4a51517e4a5b5b4a515107105d5153">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#3d4958584952527d49585849525204135e5250">&#128231; <span class="__cf_email__" data-cfemail="b7c3d2d2c3d8d8f7c3d2d2c3d8d88e99d4d8da">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1782,7 +1784,7 @@ function renderAcct(){
     ${!isAdmin()?referralSection():''}
     ${!isAdmin()?customerChatSection():''}
     <div class="acct-sec"><h4>${isAdmin()?'My Orders':'Order History'}</h4>${ordersHtml}</div>
-    ${isAdmin()?'':`<div class="acct-sec" style="padding-bottom:26px"><button class="logout" onclick="logout()" style="background:#dc2626;border-color:#dc2626">🚪 Log Out</button></div>`}`;
+    ${isAdmin()?'':`<div class="acct-sec" style="padding-bottom:26px"><button class="logout" onclick="logout()" style="background:#dc2626;border-color:#dc2626;color:#ffffff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px">🚪 Log Out</button></div>`}`;
 }
 
 function fbSaveCategory(c){ if(window.db&&c){ try{ window.db.collection('categories').doc(String(c.id)).set(JSON.parse(JSON.stringify(c))); }catch(e){ console.warn('fb cat',e); } } }
@@ -5188,5 +5190,5 @@ function ttqrOpenScanner(){
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655d543dc4e15a7',t:'MTc5NjUwMjg4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655d543dc4e15a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655e3825db79080',t:'MTc5NjUwMzQ2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655e3825db79080',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

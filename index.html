@@ -399,7 +399,9 @@
     .head-actions .h-btn{display:none}
     .head-actions #hdrOrders{display:none}
     .head-actions #hdrOrders.has-badge{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
-    .head-actions .sell-btn,.head-actions #jobBtn{display:none}
+    .head-actions .sell-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
+    .head-actions .sell-btn span{display:none}
+    .head-actions #jobBtn{display:none}
     .head-actions .h-btn.cart-badge,
     .head-actions #acctBtn,
     #acctBtn{background:#fff;font-weight:800}
@@ -570,7 +572,7 @@
         <span class="mcount" id="sellNewCount" style="display:none">0</span>
       </button>
       <button class="h-btn cart-badge" onclick="openCart()" title="Cart">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><path d="M9.5 13v4M14.5 13v4"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
         <span class="head-txt-hide">Cart</span>
         <span class="count" id="cartCount" style="display:none">0</span>
       </button>
@@ -590,7 +592,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#91e5f4f4e5fefed1e5f4f4e5fefea8bff2fefc">&#128231; <span class="__cf_email__" data-cfemail="1d6978786972725d69787869727224337e7270">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#c9bdacacbda6a689bdacacbda6a6f0e7aaa6a4">&#128231; <span class="__cf_email__" data-cfemail="087c6d6d7c6767487c6d6d7c676731266b6765">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1074,7 +1076,7 @@
       Search
     </button>
     <button class="nav-item" onclick="openCart()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><path d="M9.5 13v4M14.5 13v4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
       <span class="ncount" id="navCount">0</span>
       Cart
     </button>
@@ -1683,7 +1685,7 @@ function logout(){ if(typeof fbUserSyncStop==='function') fbUserSyncStop(); stop
 function updateAcctLabel(){ const u=currentUser(); var _ho=document.getElementById('hdrOrders'); if(_ho) _ho.style.display=isAdmin()?'inline-flex':'none';
   var _al=document.getElementById('acctLabel'); if(_al) _al.textContent=u?(isAdmin()?'Admin':(u.name||'My Account').split(' ')[0]):'Login / Register';
   var _jb=document.getElementById('jobBtn'); if(_jb) _jb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
-  var _sb=document.getElementById('sellBtnTop'); if(_sb) _sb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
+  var _sb=document.getElementById('sellBtnTop'); if(_sb) _sb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'inline-flex':'none';
  const ea=document.getElementById('editAds'); if(ea)ea.style.display=isAdmin()?'block':'none'; const bb=document.getElementById('billBtn'); if(bb)bb.style.display='none'; const mb=document.getElementById('msgsBtn'); if(mb)mb.style.display='none'; var ob=document.getElementById('ordersBtn'); if(ob)ob.style.display='none'; var sb=document.getElementById('salesBtn'); if(sb)sb.style.display='none'; var pb=document.getElementById('purchaseBtn'); if(pb)pb.style.display='none'; var sb2=document.getElementById('sellersBtn'); if(sb2)sb2.style.display='none'; var jb=document.getElementById('jobBtn'); if(jb){ jb.style.display=isAdmin()?'none':'flex'; jb.title=isAdmin()?'Employees':'Apply for Job'; } var jbl=document.getElementById('jobBtnLabel'); if(jbl) jbl.textContent=isAdmin()?'Employee':'Job'; var njl=document.getElementById('navJobLabel'); if(njl) njl.textContent=isAdmin()?'Employee':'Job'; updateMsgBadge(); if(typeof updateOrdersBadge==='function')updateOrdersBadge(); if(typeof updateJobsBadge==='function')updateJobsBadge(); if(typeof updateSellersBadge==='function')updateSellersBadge(); if(typeof updateSellerBadge==='function')updateSellerBadge(); if(typeof updateShopBtn==='function')updateShopBtn(); if(typeof renderRail==='function')renderRail(); if(typeof applySettings==='function')applySettings(); if(typeof syncMyOrdersUI==='function')syncMyOrdersUI(); }
 
 function openAcctPanel(){ renderAcct(); openModal('acctModal'); if(!isAdmin()&&isApprovedSeller()) setTimeout(function(){ markSalesSeen(); },1500); }
@@ -1754,7 +1756,7 @@ function renderAcct(){
   </div>
   <div class="quick-row">
     <button class="quick-btn" onclick="closeModal('acctModal');openMyOrders()">📦 My Orders</button>
-    <button class="quick-btn" onclick="openSellPage()">🏪 Sell on TeeToo</button>
+    <button class="quick-btn" onclick="openSellPage()">🏪 Become a Seller</button>
     <button class="quick-btn" onclick="openJobApply()">💼 Apply for Job</button>
     <button class="quick-btn" onclick="openHelp()">💬 Help &amp; Support</button>
     <button class="quick-btn red" onclick="logout()">🚪 Log Out</button>
@@ -5187,6 +5189,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655b6071c2d0f26',t:'MTc5NjUwMTYwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655b6071c2d0f26',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655bd8f3c4b0241',t:'MTc5NjUwMTkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655bd8f3c4b0241',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

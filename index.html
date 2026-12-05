@@ -397,10 +397,11 @@
     .h-btn{white-space:nowrap;flex-shrink:0}
     /* mobile: sirf Cart + Profile + Logout header mein, baqi bottom nav se */
     .head-actions .h-btn{display:none}
+    .head-actions #hdrOrders{display:none}
+    .head-actions #hdrOrders.has-badge{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
+    .head-actions .sell-btn,.head-actions #jobBtn{display:none}
     .head-actions .h-btn.cart-badge,
     .head-actions #acctBtn,
-    .head-actions #hdrLogout{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
-    #hdrLogout span{display:none}
     #acctBtn{background:#fff;font-weight:800}
     #acctBtn #acctLabel{display:inline-block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800}
     #acctBtn{padding:8px 10px;gap:5px}
@@ -558,16 +559,18 @@
       <button id="msgsBtn" class="h-btn" style="display:none;position:relative;background:#fff;color:var(--green-dark);font-weight:700" onclick="openMessages()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg><span>Msgs</span><span class="mcount" id="msgCount" style="display:none">0</span></button>
       <button id="billBtn" class="h-btn" style="display:none;background:#fff;color:var(--green-dark);font-weight:700" onclick="openBilling()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l3 3v17l-2.2-1.2L15 22l-2-1.2L11 22l-2-1.2L6.9 22 6 21V2z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg><span>Bill/Invoice</span></button>
       <button id="ordersBtn" class="h-btn" style="display:none;position:relative;background:#fff;color:var(--green-dark);font-weight:700" onclick="openOrders()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.4 11H4.4z"/><path d="M8 6a4 4 0 0 1 8 0"/></svg><span>Orders</span><span class="mcount" id="ordCount" style="display:none">0</span></button>
+      <button id="hdrOrders" class="h-btn" style="display:none;position:relative;background:#fff;color:#f57224;border:1px solid #ffd9bf;font-weight:800" onclick="openOrders()" title="Orders">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.4 11H4.4z"/><path d="M8 6a4 4 0 0 1 8 0"/></svg>
+        <span style="font-size:13px">Orders</span>
+        <span id="hdrOrdCount" style="display:none;position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;place-items:center;padding:0 4px">0</span>
+      </button>
       <button class="h-btn" id="acctBtn" style="position:relative;background:#fff;color:var(--green-dark);font-weight:800;border:1px solid var(--green-light)" onclick="openAccount()" title="Login / Register / My Profile">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
         <span id="acctLabel">Login / Register</span>
         <span class="mcount" id="sellNewCount" style="display:none">0</span>
       </button>
-      <button id="hdrLogout" class="h-btn" style="display:none;background:#dc2626;color:#fff;border:1px solid #dc2626;font-weight:800" onclick="logout()" title="Log Out">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Logout</span>
-      </button>
-      <button class="h-btn cart-badge" onclick="openCart()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <button class="h-btn cart-badge" onclick="openCart()" title="Cart">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><path d="M9.5 13v4M14.5 13v4"/></svg>
         <span class="head-txt-hide">Cart</span>
         <span class="count" id="cartCount" style="display:none">0</span>
       </button>
@@ -587,7 +590,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#2f5b4a4a5b40406f5b4a4a5b404016014c4042">&#128231; <span class="__cf_email__" data-cfemail="c8bcadadbca7a788bcadadbca7a7f1e6aba7a5">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#91e5f4f4e5fefed1e5f4f4e5fefea8bff2fefc">&#128231; <span class="__cf_email__" data-cfemail="1d6978786972725d69787869727224337e7270">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1071,7 +1074,7 @@
       Search
     </button>
     <button class="nav-item" onclick="openCart()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9"/><path d="M9.5 13v4M14.5 13v4"/></svg>
       <span class="ncount" id="navCount">0</span>
       Cart
     </button>
@@ -1677,8 +1680,8 @@ function submitAuth(){
 
 function finishAuth(){ startCartSync(); updateAcctLabel(); closeModal('authModal'); if(typeof fbUserSync==='function') setTimeout(fbUserSync,300); if(typeof fbSellerSync==='function') setTimeout(fbSellerSync,1000); if(pendingCheckout){ pendingCheckout=false; startCheckout(); } }
 function logout(){ if(typeof fbUserSyncStop==='function') fbUserSyncStop(); stopCartSync(); _selSeen=null; LS.set('tt_sellerseen',null); session=null; LS.set('tt_session',null); if(window.fbAuth){ try{window.fbAuth.signOut();}catch(e){} } updateAcctLabel(); closeModal('acctModal'); toast('👋','Logged out successfully'); }
-function updateAcctLabel(){ const u=currentUser(); var _al=document.getElementById('acctLabel'); if(_al) _al.textContent=u?(isAdmin()?'Admin':(u.name||'My Account').split(' ')[0]):'Login / Register';
-  var _lob=document.getElementById('hdrLogout'); if(_lob) _lob.style.display=u&&u.email&&u.email!==ADMIN_EMAIL?'flex':'none';
+function updateAcctLabel(){ const u=currentUser(); var _ho=document.getElementById('hdrOrders'); if(_ho) _ho.style.display=isAdmin()?'inline-flex':'none';
+  var _al=document.getElementById('acctLabel'); if(_al) _al.textContent=u?(isAdmin()?'Admin':(u.name||'My Account').split(' ')[0]):'Login / Register';
   var _jb=document.getElementById('jobBtn'); if(_jb) _jb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
   var _sb=document.getElementById('sellBtnTop'); if(_sb) _sb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
  const ea=document.getElementById('editAds'); if(ea)ea.style.display=isAdmin()?'block':'none'; const bb=document.getElementById('billBtn'); if(bb)bb.style.display='none'; const mb=document.getElementById('msgsBtn'); if(mb)mb.style.display='none'; var ob=document.getElementById('ordersBtn'); if(ob)ob.style.display='none'; var sb=document.getElementById('salesBtn'); if(sb)sb.style.display='none'; var pb=document.getElementById('purchaseBtn'); if(pb)pb.style.display='none'; var sb2=document.getElementById('sellersBtn'); if(sb2)sb2.style.display='none'; var jb=document.getElementById('jobBtn'); if(jb){ jb.style.display=isAdmin()?'none':'flex'; jb.title=isAdmin()?'Employees':'Apply for Job'; } var jbl=document.getElementById('jobBtnLabel'); if(jbl) jbl.textContent=isAdmin()?'Employee':'Job'; var njl=document.getElementById('navJobLabel'); if(njl) njl.textContent=isAdmin()?'Employee':'Job'; updateMsgBadge(); if(typeof updateOrdersBadge==='function')updateOrdersBadge(); if(typeof updateJobsBadge==='function')updateJobsBadge(); if(typeof updateSellersBadge==='function')updateSellersBadge(); if(typeof updateSellerBadge==='function')updateSellerBadge(); if(typeof updateShopBtn==='function')updateShopBtn(); if(typeof renderRail==='function')renderRail(); if(typeof applySettings==='function')applySettings(); if(typeof syncMyOrdersUI==='function')syncMyOrdersUI(); }
@@ -1778,7 +1781,8 @@ function renderAcct(){
     ${!isAdmin()?sellerCtaSection():''}
     ${!isAdmin()?referralSection():''}
     ${!isAdmin()?customerChatSection():''}
-    <div class="acct-sec"><h4>${isAdmin()?'My Orders':'Order History'}</h4>${ordersHtml}<button class="logout" onclick="logout()">Log Out</button></div>`;
+    <div class="acct-sec"><h4>${isAdmin()?'My Orders':'Order History'}</h4>${ordersHtml}</div>
+    ${isAdmin()?'':`<div class="acct-sec" style="padding-bottom:26px"><button class="logout" onclick="logout()" style="background:#dc2626;border-color:#dc2626">🚪 Log Out</button></div>`}`;
 }
 
 function fbSaveCategory(c){ if(window.db&&c){ try{ window.db.collection('categories').doc(String(c.id)).set(JSON.parse(JSON.stringify(c))); }catch(e){ console.warn('fb cat',e); } } }
@@ -2456,7 +2460,14 @@ function deletePurchase(i){
 function doPrintInvoice(){ window.print(); }
 function fbSaveUser(u){ if(!u||u.email===ADMIN_EMAIL) return; if(window.db){ try{ var c=JSON.parse(JSON.stringify(u)); delete c.password; window.db.collection('users').doc(String(u.email)).set(c,{merge:true}); }catch(e){ console.warn('fb user',e); } } }
 function fbSaveOrder(order,email){ if(window.db&&order){ try{ window.db.collection('orders').doc(String(order.id)).set(Object.assign({userEmail:email||''},JSON.parse(JSON.stringify(order)))); }catch(e){ console.warn('fb order',e); } } }
-function updateOrdersBadge(){ var b=document.getElementById('ordCount'); if(!b)return; var n=isAdmin()?allOrders.filter(function(o){ return !o.read; }).length:0; b.style.display=n?'grid':'none'; b.textContent=n; }
+function updateOrdersBadge(){ var n=isAdmin()?allOrders.filter(function(o){ return !o.read; }).length:0;
+  var b=document.getElementById('ordCount'); if(b){ b.style.display=n?'grid':'none'; b.textContent=n; }
+  var h=document.getElementById('hdrOrdCount'); if(h){ h.style.display=n?'grid':'none'; h.textContent=n; }
+  var hb=document.getElementById('hdrOrders');
+  if(hb){ hb.style.boxShadow = n? '0 0 0 3px rgba(245,114,36,.25)' : 'none';
+          hb.classList.toggle('has-badge', !!n);
+          hb.classList.toggle('is-admin', isAdmin()); }
+}
 function openOrders(){ renderOrders(); openModal('ordersModal'); markOrdersRead(); }
 function markOrdersRead(){ var ch=false; allOrders.forEach(function(o){ if(!o.read){ o.read=true; ch=true; if(window.db){ try{ window.db.collection('orders').doc(String(o.id)).set({read:true},{merge:true}); }catch(e){} } } }); Object.keys(ordersAll).forEach(function(em){ (ordersAll[em]||[]).forEach(function(x){ x.read=true; }); }); if(ch)LS.set('tt_orders',ordersAll); updateOrdersBadge(); }
 function ordStatusStyle(s){ if(s==='Delivered')return {c:'#1d4ed8',bg:'#dbeafe'}; if(s==='Accepted')return {c:'#16a34a',bg:'#dcfce7'}; if(s==='Cancelled')return {c:'#dc2626',bg:'#fee2e2'}; return {c:'#d97706',bg:'#fef3c7'}; }
@@ -5176,6 +5187,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6559b7f3a51d059',t:'MTc5NjUwMDUxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6559b7f3a51d059',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655b6071c2d0f26',t:'MTc5NjUwMTYwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655b6071c2d0f26',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

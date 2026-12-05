@@ -396,12 +396,11 @@
     .head-actions::-webkit-scrollbar{display:none}
     .h-btn{white-space:nowrap;flex-shrink:0}
     /* mobile: sirf Cart + Profile + Logout header mein, baqi bottom nav se */
-    .head-actions .h-btn{display:none}
-    .head-actions #hdrOrders{display:none}
-    .head-actions #hdrOrders.has-badge{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
-    .head-actions .sell-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
-    .head-actions .sell-btn span{display:none}
-    .head-actions #jobBtn{display:none}
+    /* mobile header: sirf Profile + Cart */
+    .head-actions .h-btn{display:none !important}
+    .head-actions .h-btn.cart-badge{display:inline-flex !important;align-items:center;gap:6px;padding:9px 11px}
+    .head-actions #acctBtn{display:inline-flex !important;align-items:center;gap:5px;padding:8px 10px}
+    .head-actions .cart-badge>span:not(.count){display:none}
     .head-actions .h-btn.cart-badge,
     .head-actions #acctBtn,
     #acctBtn{background:#fff;font-weight:800}
@@ -592,7 +591,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#c9bdacacbda6a689bdacacbda6a6f0e7aaa6a4">&#128231; <span class="__cf_email__" data-cfemail="087c6d6d7c6767487c6d6d7c676731266b6765">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#05716060716a6a45716060716a6a3c2b666a68">&#128231; <span class="__cf_email__" data-cfemail="e1958484958e8ea1958484958e8ed8cf828e8c">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1745,7 +1744,13 @@ function renderAcct(){
     <div class="admin-panel"><button class="admin-add" onclick="closeModal('acctModal');openProductsAdmin()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Inventory kholein (${catalog.length} items)</button>
     <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Add, edit, quantity aur tarteeb — sab wahan</div></div></div>`:'';
   const ordersHtml=orders.length?orders.map(o=>`<div class="order"><div class="order-top"><b>${o.id}</b><span class="st">${o.status}</span></div><div class="items">${o.items.map(i=>`${i.emoji} ${i.name} ×${i.qty}`).join('  ·  ')}</div><div class="ordfoot"><span>${o.date} · ${o.pay}</span><b>${money(o.total)}</b></div></div>`).join(''):`<div class="empty" style="padding:26px"><div class="big">📦</div><h3>No orders yet</h3><p>Your orders will appear here.</p></div>`;
-  const profCard=isAdmin()?'':`<div class="prof-card"><h5>My details</h5>
+  const adminQuick=isAdmin()?`<div class="quick-row">
+    <button class="quick-btn" onclick="closeModal('acctModal');openOrders()">🧾 Orders</button>
+    <button class="quick-btn" onclick="closeModal('acctModal');openProductsAdmin()">📦 Inventory</button>
+    <button class="quick-btn" onclick="closeModal('acctModal');openSales()">📊 Accounts</button>
+    <button class="quick-btn" onclick="closeModal('acctModal');openSubs()">👥 Customers</button>
+  </div>`:'';
+  const profCard=isAdmin()?adminQuick:`<div class="prof-card"><h5>My details</h5>
     <div class="field" id="pfFName"><label>Full name</label><input id="pfName" type="text" value="${esc(u.name||'')}" placeholder="e.g. Ali Khan"><div class="err">Required</div></div>
     <div class="field" id="pfFPhone"><label>Phone number</label><input id="pfPhone" type="tel" value="${esc(u.phone||'')}" placeholder="03xx-xxxxxxx"><div class="err">Valid number likhein</div></div>
     <div class="field" id="pfFCnic"><label>CNIC number</label><input id="pfCnic" type="tel" inputmode="numeric" maxlength="15" value="${esc(u.cnic||'')}" placeholder="35202-1234567-8"><div class="err">CNIC 13 digits ka hona chahiye</div><div class="hint">Seller apply ya job apply ke liye zaroori hai</div></div>
@@ -5189,6 +5194,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655bd8f3c4b0241',t:'MTc5NjUwMTkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655bd8f3c4b0241',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655cbedcac3c53c',t:'MTc5NjUwMjQ5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655cbedcac3c53c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

@@ -396,11 +396,10 @@
     .head-actions::-webkit-scrollbar{display:none}
     .h-btn{white-space:nowrap;flex-shrink:0}
     /* mobile: sirf Cart + Profile + Logout header mein, baqi bottom nav se */
-    /* mobile header: sirf Profile + Cart */
+    /* mobile header: SIRF Login / Register (profile) */
     .head-actions .h-btn{display:none !important}
-    .head-actions .h-btn.cart-badge{display:inline-flex !important;align-items:center;gap:6px;padding:9px 11px}
     .head-actions #acctBtn{display:inline-flex !important;align-items:center;gap:5px;padding:8px 10px}
-    .head-actions .cart-badge>span:not(.count){display:none}
+    .head-actions #acctBtn .mcount{display:none !important}
     .head-actions .h-btn.cart-badge,
     .head-actions #acctBtn,
     #acctBtn{background:#fff;font-weight:800}
@@ -568,12 +567,6 @@
       <button class="h-btn" id="acctBtn" style="position:relative;background:#fff;color:var(--green-dark);font-weight:800;border:1px solid var(--green-light)" onclick="openAccount()" title="Login / Register / My Profile">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
         <span id="acctLabel">Login / Register</span>
-        <span class="mcount" id="sellNewCount" style="display:none">0</span>
-      </button>
-      <button class="h-btn cart-badge" onclick="openCart()" title="Cart">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
-        <span class="head-txt-hide">Cart</span>
-        <span class="count" id="cartCount" style="display:none">0</span>
       </button>
       <button id="salesBtn" class="h-btn" style="display:none;background:#fff;color:var(--green-dark);font-weight:800" onclick="openSales()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Accounts</span></button>
       <button id="sellersBtn" class="h-btn" style="display:none;position:relative;background:#fff;color:var(--green-dark);font-weight:800" onclick="openSellersAdmin()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg><span>Sellers</span><span class="mcount" id="sellCount" style="display:none">0</span></button>
@@ -591,7 +584,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#05716060716a6a45716060716a6a3c2b666a68">&#128231; <span class="__cf_email__" data-cfemail="e1958484958e8ea1958484958e8ed8cf828e8c">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#50243535243f3f10243535243f3f697e333f3d">&#128231; <span class="__cf_email__" data-cfemail="3e4a5b5b4a51517e4a5b5b4a515107105d5153">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1424,7 +1417,7 @@ function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function cartSubtotal(){ return Object.entries(cart).reduce((s,[id,q])=>{ const p=findP(id); return s+(p?p.price*q:0); },0); }
 function deliveryFee(){ const s=cartSubtotal(); return s===0||s>=freeOverAmt()?0:deliveryFeeAmt(); }
 function cartTotal(){ return cartSubtotal()+deliveryFee(); }
-function updateCartUI(){ const c=cartCount(),badge=$('#cartCount'),nav=$('#navCount'); badge.style.display=c?'grid':'none'; badge.textContent=c; nav.style.display=c?'grid':'none'; nav.textContent=c; }
+function updateCartUI(){ const c=cartCount(),badge=$('#cartCount'),nav=$('#navCount'); if(badge){ badge.style.display=c?'grid':'none'; badge.textContent=c; } if(nav){ nav.style.display=c?'grid':'none'; nav.textContent=c; } }
 function renderCartBody(){
   const ids=Object.keys(cart).filter(id=>findP(id));
   $('#cartQtyLbl').textContent=ids.length?`(${cartCount()})`:'';
@@ -5195,5 +5188,5 @@ function ttqrOpenScanner(){
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655cbedcac3c53c',t:'MTc5NjUwMjQ5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655cbedcac3c53c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655d543dc4e15a7',t:'MTc5NjUwMjg4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655d543dc4e15a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

@@ -402,7 +402,9 @@
     .head-actions #hdrLogout{display:inline-flex;align-items:center;gap:6px;padding:9px 11px}
     #hdrLogout span{display:none}
     #acctBtn{background:#fff;font-weight:800}
-    #acctBtn #acctLabel{display:inline-block;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+    #acctBtn #acctLabel{display:inline-block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800}
+    #acctBtn{padding:8px 10px;gap:5px}
+    #acctBtn svg{width:18px;height:18px;flex:none}
     .head-actions{margin-left:auto;flex-wrap:nowrap}
     .head-sub{display:none}
     .catbar{top:69px;position:static}
@@ -556,9 +558,9 @@
       <button id="msgsBtn" class="h-btn" style="display:none;position:relative;background:#fff;color:var(--green-dark);font-weight:700" onclick="openMessages()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg><span>Msgs</span><span class="mcount" id="msgCount" style="display:none">0</span></button>
       <button id="billBtn" class="h-btn" style="display:none;background:#fff;color:var(--green-dark);font-weight:700" onclick="openBilling()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l3 3v17l-2.2-1.2L15 22l-2-1.2L11 22l-2-1.2L6.9 22 6 21V2z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg><span>Bill/Invoice</span></button>
       <button id="ordersBtn" class="h-btn" style="display:none;position:relative;background:#fff;color:var(--green-dark);font-weight:700" onclick="openOrders()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.4 11H4.4z"/><path d="M8 6a4 4 0 0 1 8 0"/></svg><span>Orders</span><span class="mcount" id="ordCount" style="display:none">0</span></button>
-      <button class="h-btn" id="acctBtn" style="position:relative" onclick="openAccount()">
+      <button class="h-btn" id="acctBtn" style="position:relative;background:#fff;color:var(--green-dark);font-weight:800;border:1px solid var(--green-light)" onclick="openAccount()" title="Login / Register / My Profile">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
-        <span id="acctLabel" class="head-txt-hide">Login</span>
+        <span id="acctLabel">Login / Register</span>
         <span class="mcount" id="sellNewCount" style="display:none">0</span>
       </button>
       <button id="hdrLogout" class="h-btn" style="display:none;background:#dc2626;color:#fff;border:1px solid #dc2626;font-weight:800" onclick="logout()" title="Log Out">
@@ -585,7 +587,7 @@
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelpInfo()">Help &amp; Support</a>
     <span style="opacity:.55">·</span>
-    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#e0948585948f8fa0948585948f8fd9ce838f8d">&#128231; <span class="__cf_email__" data-cfemail="c5b1a0a0b1aaaa85b1a0a0b1aaaafceba6aaa8">[email&#160;protected]</span></a>
+    <a id="hdrMail" style="color:#fff;font-weight:600" href="/cdn-cgi/l/email-protection#2f5b4a4a5b40406f5b4a4a5b404016014c4042">&#128231; <span class="__cf_email__" data-cfemail="c8bcadadbca7a788bcadadbca7a7f1e6aba7a5">[email&#160;protected]</span></a>
     <span style="opacity:.55">·</span>
     <a style="color:#fff;cursor:pointer;font-weight:600" onclick="openHelp()">💬 Chat to TT Services (Live)</a>
   </div>
@@ -1675,7 +1677,7 @@ function submitAuth(){
 
 function finishAuth(){ startCartSync(); updateAcctLabel(); closeModal('authModal'); if(typeof fbUserSync==='function') setTimeout(fbUserSync,300); if(typeof fbSellerSync==='function') setTimeout(fbSellerSync,1000); if(pendingCheckout){ pendingCheckout=false; startCheckout(); } }
 function logout(){ if(typeof fbUserSyncStop==='function') fbUserSyncStop(); stopCartSync(); _selSeen=null; LS.set('tt_sellerseen',null); session=null; LS.set('tt_session',null); if(window.fbAuth){ try{window.fbAuth.signOut();}catch(e){} } updateAcctLabel(); closeModal('acctModal'); toast('👋','Logged out successfully'); }
-function updateAcctLabel(){ const u=currentUser(); $('#acctLabel').textContent=u?(isAdmin()?'Admin':u.name.split(' ')[0]):'Login';
+function updateAcctLabel(){ const u=currentUser(); var _al=document.getElementById('acctLabel'); if(_al) _al.textContent=u?(isAdmin()?'Admin':(u.name||'My Account').split(' ')[0]):'Login / Register';
   var _lob=document.getElementById('hdrLogout'); if(_lob) _lob.style.display=u&&u.email&&u.email!==ADMIN_EMAIL?'flex':'none';
   var _jb=document.getElementById('jobBtn'); if(_jb) _jb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
   var _sb=document.getElementById('sellBtnTop'); if(_sb) _sb.style.display=(u&&u.email&&u.email!==ADMIN_EMAIL)?'flex':'none';
@@ -5174,6 +5176,6 @@ function ttqrOpenScanner(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65593f37fff773a',t:'MTc5NjUwMDIwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65593f37fff773a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6559b7f3a51d059',t:'MTc5NjUwMDUxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6559b7f3a51d059',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
